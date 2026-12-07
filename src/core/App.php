@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Core;
+
 class App {
     protected $controller = 'JidloController';
     protected $method = 'index';
@@ -20,19 +22,25 @@ class App {
                 $this->controller = $routes[$route]['controller'];
                 $this->method = $routes[$route]['method'];
                 $this->params = array_slice($urlParts, $i + 1);
+                $requiresAuth = $routes[$route]['auth'] ?? true;
                 $urlSet = true;
                 break;
             }
         }
 
         if (!$urlSet) {
+            http_response_code(404);
             echo "404 - Route Not found!";
             return;
         }
 
-        require_once '../controllers/' . $this->controller . '.php';
+        if ($requiresAuth && !Auth::check()) {
+            header('Location: /Prihlaseni');
+            exit;
+        }
 
-        $this->controller = new $this->controller;
+        $controllerClass = 'App\\Controllers\\' . $this->controller;
+        $this->controller = new $controllerClass();
 
         call_user_func_array([$this->controller, $this->method], $this->params);
     }

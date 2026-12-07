@@ -1,2 +1,76 @@
 @import "tailwindcss";
 @source "../../views";
+
+/* ===== Barvy a fonty – z každé proměnné vzniknou utility (bg-cream, text-ink, font-display…) ===== */
+@theme {
+  /* základ */
+  --color-cream: #fbf7f0;        /* pozadí stránky */
+  --color-cream-dark: #f3ead9;   /* jemné rámečky, oddělovače */
+  --color-ink: #4a3b32;          /* hlavní text */
+  --color-ink-soft: #8a776a;     /* vedlejší text */
+
+  /* oranžová lišta */
+  --color-tangerine: #f4a261;
+  --color-tangerine-dark: #e07b39;
+
+  /* pastely */
+  --color-peach: #ffd8be;
+  --color-mint: #cdebd6;
+  --color-lemon: #fff1b8;
+  --color-lavender: #e2d9f3;
+  --color-sky: #cfe6f5;
+  --color-rose: #f9d3d7;
+
+  --font-display: "Baloo 2", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Nunito", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-blob: 1.75rem;
+}
+
+/* ===== Základní prvky ===== */
+@layer base {
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+    /* jemné „ubrousové“ puntíky */
+    background-image: radial-gradient(var(--color-cream-dark) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  h1, h2, h3 {
+    @apply font-display font-semibold tracking-tight;
+  }
+}
+
+/* ===== Opakované komponenty ===== */
+@layer components {
+  .card {
+    @apply rounded-blob border-2 border-cream-dark bg-white/80 p-6 shadow-[0_6px_0_0_var(--color-cream-dark)];
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 font-display font-medium transition
+      active:translate-y-0.5;
+  }
+  .btn-primary {
+    @apply bg-tangerine-dark text-white shadow-[0_4px_0_0_#b85d22] hover:bg-tangerine active:shadow-none;
+  }
+  .btn-soft {
+    @apply bg-white/70 text-ink hover:bg-white;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-sm font-semibold;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border-2 border-cream-dark bg-white px-4 py-2.5 text-ink outline-none transition
+      placeholder:text-ink-soft/60 focus:border-tangerine;
+  }
+
+  .nav-link {
+    @apply rounded-full px-4 py-2 font-display font-medium whitespace-nowrap text-ink/80 transition hover:bg-white/50 hover:text-ink;
+  }
+  .nav-link.is-active {
+    @apply bg-cream text-ink shadow-[0_3px_0_0_var(--color-tangerine-dark)];
+  }
+}

@@ -1,16 +1,24 @@
 <?php
 
+namespace App\Core;
+
 class Controller {
     protected function loadModel($model)
     {
-        require_once '../models/' . $model . '.php';
-        return new $model;
+        $class = 'App\\Models\\' . $model;
+        return new $class();
     }
 
     protected function renderView($viewPath, $data = [], $title = "Jidelna")
     {
         extract($data);
         require_once '../views/layout.php';
+    }
+
+    protected function redirect($url)
+    {
+        header('Location: ' . $url);
+        exit;
     }
 }
 

@@ -1,5 +1,9 @@
 <?php
 
+namespace App\Models;
+
+use App\Core\Database;
+
 class Jidlo {
     private $db;
 
