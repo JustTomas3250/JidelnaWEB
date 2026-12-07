@@ -13,9 +13,7 @@ use App\Core\Auth;
 
     <div class="card bg-white">
         <?php if ($error) : ?>
-            <p class="mb-5 rounded-2xl bg-rose px-4 py-3 font-semibold" role="alert">
-                <span aria-hidden="true">😕</span> <?= htmlspecialchars($error) ?>
-            </p>
+            <p class="mb-5 rounded-2xl bg-rose px-4 py-3 font-semibold" role="alert">😕<?= $error ?></p>
         <?php endif; ?>
 
         <form method="post" action="/Prihlaseni" class="flex flex-col gap-4">

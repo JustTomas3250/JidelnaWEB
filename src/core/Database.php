@@ -57,6 +57,7 @@ class Database {
 
     public function results()
     {
+        $this->execute();
         return $this->stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
