@@ -1,6 +1,5 @@
 <?php /** @var array $data */
 
-// pastelové barvy karet se střídají dokola
 $barvy = [
     's masem' => 'bg-peach',
     'bezmasé' => 'bg-mint',

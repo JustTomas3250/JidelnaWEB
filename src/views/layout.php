@@ -12,7 +12,7 @@ $aktualniStranka = explode('/', trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', P
 
 $menu = [
     ''      => ['label' => 'Nástěnka',   'ikona' => '🏠', 'aktivni' => ['']],
-    'Jidla' => ['label' => 'Jídelníček', 'ikona' => '🍲', 'aktivni' => ['Jidla', 'Jidlo']],
+    'Jidla' => ['label' => 'Všechna jídla', 'ikona' => '🍲', 'aktivni' => ['Jidla']],
 ];
 ?>
 <!DOCTYPE html>
@@ -52,17 +52,17 @@ $menu = [
                 <!-- info o uživateli -->
                 <div class="ml-auto flex flex-wrap items-center gap-2">
                     <span class="chip bg-cream/90" title="Přihlášený strávník">
-                        <span aria-hidden="true">👤</span> <?= htmlspecialchars($uzivatel['jmeno']) ?>
+                        <span aria-hidden="true">👤</span> <?= $uzivatel['jmeno'] ?>
                     </span>
                     <span class="chip bg-lemon" title="Velikost porce">
-                        <span aria-hidden="true">🥄</span> <?= htmlspecialchars($porce[$uzivatel['velikost_porce']] ?? '?') ?>
+                        <span aria-hidden="true">🥄</span> <?= $porce[$uzivatel['velikost_porce']] ?? '?' ?>
                     </span>
                     <span class="chip bg-mint" title="Stav konta">
                         <span aria-hidden="true">💰</span> <?= number_format((float) $uzivatel['stav_konta'], 2, ',', ' ') ?> Kč
                     </span>
 
                     <form method="post" action="/Odhlaseni">
-                        <input type="hidden" name="csrf_token" value="<?= htmlspecialchars(Auth::csrfToken()) ?>">
+                        <input type="hidden" name="csrf_token" value="<?= Auth::csrfToken() ?>">
                         <button type="submit" class="btn btn-soft py-1 text-sm">Odhlásit</button>
                     </form>
                 </div>
@@ -80,7 +80,7 @@ $menu = [
     </main>
 
     <footer class="py-6 text-center text-sm text-ink-soft">
-        Dobrou chuť! <span aria-hidden="true">🥕🍝🍎</span>
+        Dobrou chuť!
     </footer>
 </body>
 
