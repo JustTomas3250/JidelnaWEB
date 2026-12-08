@@ -11,14 +11,41 @@ class ObjednavkyController extends Controller {
 
         $dnySMenu = $objednavkyModel->getDnySMenu();
 
+        // kuchařka potřebuje seznam všech jídel pro okno „Přidat jídlo“
+        $jidla = [];
+        if (Auth::getAuthNum() == 2) {
+            $den = $_GET['den'] ?? '';
+            $d = \DateTime::createFromFormat('!Y-m-d', $den);
+            if (!$d || $d->format('Y-m-d') !== $den) {
+                $den = (new \DateTime('now', new \DateTimeZone('Europe/Prague')))->format('Y-m-d');
+            }
+            $jidla = $this->loadModel('Jidlo')->getSNaposledy($den);
+        }
+
         $this->renderView(
             'Objednavky/Objednavky',
             [
                 "dnySMenu" => $dnySMenu,
                 "menu" => $objednavkyModel->getAll(),
-                "objednavky" => $objednavkyModel->getObjednavky()
+                "objednavky" => $objednavkyModel->getObjednavky(),
+                "jidla" => $jidla
             ]
         );
+    }
+
+    // POST /Pridat – kuchařka přidá jedno nebo více jídel do menu na daný den
+    public function pridat() {
+        $datum = $this->overitPozadavek();
+        $jidlaId = array_unique(array_map('intval', (array) ($_POST['jidla'] ?? [])));
+
+        $model = $this->loadModel('Objednavky');
+        foreach (array_slice($jidlaId, 0, 20) as $jidloId) {
+            if ($jidloId > 0) {
+                $model->pridejDoMenu($datum, $jidloId);
+            }
+        }
+
+        $this->redirect('/Objednavky?den=' . $datum);
     }
 
     // POST /Objednat – objedná (nebo změní) jídlo na daný den
@@ -40,6 +67,19 @@ class ObjednavkyController extends Controller {
         $datum = $this->overitPozadavek();
 
         $this->loadModel('Objednavky')->zrus($datum);
+
+        $this->redirect('/Objednavky?den=' . $datum);
+    }
+
+    public function smazat() {
+        $datum = $this->overitPozadavek();
+        $jidloId = (int) ($_POST['jidlo_id'] ?? 0);
+
+        try {
+            $this->loadModel('Objednavky')->smazZMenu($datum, $jidloId);
+        } catch (\PDOException $e) {
+            // jídlo ten den není v menu → spadne na cizím klíči
+        }
 
         $this->redirect('/Objednavky?den=' . $datum);
     }

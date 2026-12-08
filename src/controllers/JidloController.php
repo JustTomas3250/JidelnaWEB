@@ -9,13 +9,15 @@ class JidloController extends Controller {
     {
         $jidloModel = $this->loadModel("Jidlo");
 
-        $jidla = $jidloModel->getAll();
+        // všechna jídla i s datem, kdy se naposledy vařila (vzhledem k dnešku)
+        $dnes = (new \DateTime('now', new \DateTimeZone('Europe/Prague')))->format('Y-m-d');
+        $jidla = $jidloModel->getSNaposledy($dnes);
 
         foreach ($jidla as &$jidlo) {
             $jidlo['img'] = $this->pathToImg($jidlo['img'] ?? '');
         }
 
-        $this->renderView('Jidlo/Jidla', ["jidla" => $jidla]);
+        $this->renderView('Jidlo/Jidla', ["jidla" => $jidla, "dnes" => $dnes], "Seznam jídel");
     }
 
     public function jidlo($id)

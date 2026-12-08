@@ -6,13 +6,15 @@ use App\Core\Auth;
 
 $uzivatel = Auth::user();
 $porce = [1 => '7–10 let', 2 => '11–14 let', 3 => '15+ let'];
+$opravneni = [1 => 'strávník', 2 => 'kuchař'];
 
 // první část URL (např. "Jidla" z "/Jidla" i z "/Jidlo/2") – pro zvýraznění aktivní položky menu
 $aktualniStranka = explode('/', trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))[0];
 
 $menu = [
-    ''      => ['label' => 'Nástěnka',   'ikona' => '🏠', 'aktivni' => ['']],
-    'Jidla' => ['label' => 'Všechna jídla', 'ikona' => '🍲', 'aktivni' => ['Jidla']],
+    ''           => ['label' => 'Nástěnka',     'ikona' => '🏠', 'aktivni' => [''],          'auth' => [1, 2]],
+    'Objednavky' => ['label' => 'Objednávky',   'ikona' => '🕰️', 'aktivni' => ['Objednavky'],'auth' => [1, 2]],
+    'Jidla'      => ['label' => 'Všechna jídla','ikona' => '🍲', 'aktivni' => ['Jidla'],     'auth' => [1, 2]],
 ];
 ?>
 <!DOCTYPE html>
@@ -41,7 +43,9 @@ $menu = [
 
                 <!-- menu -->
                 <nav class="order-last -mx-4 flex w-full gap-1 overflow-x-auto px-4 pb-1 md:order-0 md:mx-0 md:w-auto md:p-0">
-                    <?php foreach ($menu as $url => $polozka) : ?>
+                    <?php foreach ($menu as $url => $polozka) : 
+                        if (!in_array($uzivatel['opravneni'], $polozka['auth'])) continue;
+                        ?>
                         <a href="/<?= $url ?>"
                            class="nav-link <?= in_array($aktualniStranka, $polozka['aktivni'], true) ? 'is-active' : '' ?>">
                             <span aria-hidden="true"><?= $polozka['ikona'] ?></span> <?= $polozka['label'] ?>
@@ -54,11 +58,16 @@ $menu = [
                     <span class="chip bg-cream/90" title="Přihlášený strávník">
                         <span aria-hidden="true">👤</span> <?= $uzivatel['jmeno'] ?>
                     </span>
-                    <span class="chip bg-lemon" title="Velikost porce">
-                        <span aria-hidden="true">🥄</span> <?= $porce[$uzivatel['velikost_porce']] ?? '?' ?>
-                    </span>
-                    <span class="chip bg-mint" title="Stav konta">
-                        <span aria-hidden="true">💰</span> <?= number_format((float) $uzivatel['stav_konta'], 2, ',', ' ') ?> Kč
+                    <?php if ($uzivatel['opravneni'] == 1) : ?>
+                        <span class="chip bg-lemon" title="Velikost porce">
+                            <span aria-hidden="true">🥄</span> <?= $porce[$uzivatel['velikost_porce']] ?? '?' ?>
+                        </span>
+                        <span class="chip bg-mint" title="Stav konta">
+                            <span aria-hidden="true">💰</span> <?= number_format((float) $uzivatel['stav_konta'], 2, ',', ' ') ?> Kč
+                        </span>
+                    <?php endif ?>
+                    <span class="chip bg-lavender" title="Stav konta">
+                        <span aria-hidden="true">🪪</span> <?= $opravneni[$uzivatel['opravneni']] ?>
                     </span>
 
                     <form method="post" action="/Odhlaseni">

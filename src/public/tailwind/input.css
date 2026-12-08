@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @source "../../views";
+@source "../../core/JidloHelper.php";
 
 /* ===== Barvy a fonty – z každé proměnné vzniknou utility (bg-cream, text-ink, font-display…) ===== */
 @theme {

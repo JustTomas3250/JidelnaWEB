@@ -16,10 +16,12 @@ class Objednavky {
         $this->uzivatel = Auth::user();
     }
 
-    // celé menu
+    // celé menu (i s počtem objednávek)
     public function getAll() {
         $this->db->query(
-            "SELECT m.datum, m.cena, j.nazev, m.jidlo_id
+            "SELECT m.datum, j.nazev, m.jidlo_id, j.cena,
+                (SELECT COUNT(*) FROM Objednavky o
+                 WHERE o.datum = m.datum AND o.jidlo_id = m.jidlo_id) AS pocet_objednavek
             FROM Menu m
             JOIN Jidla j ON j.id = m.jidlo_id
             "
@@ -87,6 +89,21 @@ class Objednavky {
         $this->db->query("DELETE FROM Objednavky WHERE uzivatel_id = :uzivatel_id AND datum = :datum");
         $this->db->bind(':uzivatel_id', $this->uzivatel['id']);
         $this->db->bind(':datum', $datum);
+        $this->db->execute();
+    }
+
+    // přidá jídlo do menu na daný den
+    public function pridejDoMenu($datum, $jidloId) {
+        $this->db->query("INSERT IGNORE INTO Menu (datum, jidlo_id) VALUES (:datum, :jidlo_id)");
+        $this->db->bind(':datum', $datum);
+        $this->db->bind(':jidlo_id', $jidloId);
+        $this->db->execute();
+    }
+
+    public function smazZMenu($datum, $jidloId) {
+        $this->db->query("DELETE FROM Menu WHERE datum = :datum AND jidlo_id = :jidlo_id");
+        $this->db->bind(':datum', $datum);
+        $this->db->bind(':jidlo_id', $jidloId);
         $this->db->execute();
     }
 

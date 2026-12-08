@@ -22,7 +22,7 @@ class App {
                 $this->controller = $routes[$route]['controller'];
                 $this->method = $routes[$route]['method'];
                 $this->params = array_slice($urlParts, $i + 1);
-                $requiresAuth = $routes[$route]['auth'] ?? true;
+                $auth = $routes[$route]['auth'];
                 $urlSet = true;
                 break;
             }
@@ -34,9 +34,15 @@ class App {
             return;
         }
 
-        if ($requiresAuth && !Auth::check()) {
+        if (!in_array(0, $auth) && !Auth::check()) {
             header('Location: /Prihlaseni');
             exit;
+        }
+
+        if (!in_array(Auth::getAuthNum(), $auth)) {
+            http_response_code(404);
+            echo "404 - Route Not found!";
+            return;
         }
 
         $controllerClass = 'App\\Controllers\\' . $this->controller;

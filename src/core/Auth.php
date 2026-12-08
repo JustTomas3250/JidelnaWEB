@@ -8,8 +8,7 @@ use App\Models\Uzivatel;
 class Auth {
     private static $user = null;
 
-    public static function startSession()
-    {
+    public static function startSession() {
         if (session_status() === PHP_SESSION_ACTIVE) {
             return;
         }
@@ -25,14 +24,12 @@ class Auth {
         session_start();
     }
 
-    public static function check()
-    {
+    public static function check() {
         return self::user() !== null;
     }
 
     // Aktuálně přihlášený uživatel (čerstvě z DB – stav konta se může měnit).
-    public static function user()
-    {
+    public static function user() {
         if (self::$user !== null) {
             return self::$user;
         }
@@ -51,8 +48,7 @@ class Auth {
     }
 
     // Ověří e-mail a heslo. Při úspěchu přihlásí uživatele a vrátí true.
-    public static function attempt($email, $password)
-    {
+    public static function attempt($email, $password) {
         $model = new Uzivatel();
         $user = $model->getByEmail($email);
 
@@ -76,8 +72,7 @@ class Auth {
         return true;
     }
 
-    public static function logout()
-    {
+    public static function logout() {
         self::$user = null;
         $_SESSION = [];
 
@@ -91,19 +86,21 @@ class Auth {
         }
     }
 
-    public static function csrfToken()
-    {
+    public static function csrfToken() {
         if (empty($_SESSION['csrf_token'])) {
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
         }
         return $_SESSION['csrf_token'];
     }
 
-    public static function verifyCsrf($token)
-    {
+    public static function verifyCsrf($token) {
         return is_string($token)
             && !empty($_SESSION['csrf_token'])
             && hash_equals($_SESSION['csrf_token'], $token);
+    }
+
+    public static function getAuthNum() {
+        return self::user()['opravneni'] ?? 0;
     }
 }
 

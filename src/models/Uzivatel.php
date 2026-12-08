@@ -24,7 +24,7 @@ class Uzivatel {
     public function get($id)
     {
         $this->db->query(
-            "SELECT id, jmeno, email, velikost_porce, stav_konta FROM Uzivatele WHERE id = :id"
+            "SELECT id, jmeno, email, velikost_porce, stav_konta, opravneni FROM Uzivatele WHERE id = :id"
         );
         $this->db->bind(':id', $id);
         return $this->db->result();
