@@ -20,6 +20,8 @@ services:
         - action: sync
           path: ./src
           target: /var/www/html
+    volumes:
+      - ./src/public/data/jidla:/var/www/html/public/data/jidla
   db:
     image: mariadb:11
     restart: always

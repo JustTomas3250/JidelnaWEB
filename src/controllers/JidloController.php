@@ -2,6 +2,7 @@
 
 namespace App\Controllers;
 
+use App\Core\Auth;
 use App\Core\Controller;
 
 class JidloController extends Controller {
@@ -40,6 +41,71 @@ class JidloController extends Controller {
         }
 
         return "/data/jidla/$img";
+    }
+
+    public function zmenit() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Jidla');
+        }
+
+        $jidloId = (int) ($_POST['jidlo_id'] ?? 0);
+        $text = $_POST['input_text'];
+        $type = $_POST['zmenit_text'];
+
+        $jidloModel = $this->loadModel('Jidlo');
+
+        $jidloModel->updateValue($type, $text, $jidloId);
+
+        $this->redirect("/Jidlo/$jidloId");
+    }
+
+    public function upravitFoto() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Jidla');
+        }
+
+        $jidloId = (int) ($_POST['jidlo_id'] ?? 0);
+        $fotka = $_FILES['fotka'] ?? null;
+        
+        if (!$fotka || $fotka['error'] !== UPLOAD_ERR_OK) {
+            $this->redirect("/Jidlo/$jidloId");
+        }
+
+        $povolene = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+        $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($fotka['tmp_name']);
+        if (!isset($povolene[$mime])) {
+            $this->redirect("/Jidlo/$jidloId");
+        }
+
+        $nazev = "jidlo-$jidloId-" . bin2hex(random_bytes(4)) . '.' . $povolene[$mime];
+
+        $jidloModel = $this->loadModel('Jidlo');
+
+        if (move_uploaded_file($fotka['tmp_name'], "../public/data/jidla/$nazev")) {
+            $oldImg = $jidloModel->get($jidloId)['img'];
+            unlink("../public/data/jidla/$oldImg");
+
+            $jidloModel->updateImg($jidloId, $nazev);
+        }
+
+        $this->redirect("/Jidlo/$jidloId");
+    }
+
+    public function smazatFoto() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Jidla');
+        }
+
+        $jidloModel = $this->loadModel('Jidlo');
+
+        $jidloId = (int) ($_POST['jidlo_id'] ?? 0);
+        $img = $jidloModel->get($jidloId)['img'];
+
+        unlink("../public/data/jidla/$img");
+
+        $jidloModel->updateImg($jidloId, '');
+
+        $this->redirect("/Jidlo/$jidloId");
     }
 }
 

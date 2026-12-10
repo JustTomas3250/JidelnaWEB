@@ -23,6 +23,8 @@ RUN sed -ri -e 's!/var/www/html!${APACHE_DOCUMENT_ROOT}!g' /etc/apache2/sites-av
 
 FROM base as development
 RUN mv "$PHP_INI_DIR/php.ini-development" "$PHP_INI_DIR/php.ini"
+RUN chown -R www-data:www-data /var/www/html/public/data/jidla
+RUN printf "upload_max_filesize = 8M\npost_max_size = 10M\n" > "$PHP_INI_DIR/conf.d/uploads.ini"
 COPY --from=dev-deps app/vendor/ /var/www/html/vendor
 
 FROM base as final

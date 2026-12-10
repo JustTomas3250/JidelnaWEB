@@ -219,7 +219,7 @@ $jeKucharka = $uzivatel['opravneni'] == 2;
 </article>
 
 <?php if ($jeKucharka && $lzeMenit) : ?>
-    <!-- ===== Okno: přidat jídlo do menu ===== -->
+    <!-- Přidat jídlo do menu -->
     <dialog id="dialog-pridat" aria-labelledby="pridat-nadpis"
             class="m-auto w-[min(40rem,calc(100%-2rem))] overflow-hidden rounded-blob border-2 border-cream-dark bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
         <form method="post" action="/Pridat" class="flex max-h-[85vh] flex-col" data-hledani-jidel>
@@ -282,7 +282,7 @@ $jeKucharka = $uzivatel['opravneni'] == 2;
         </form>
     </dialog>
 
-    <!-- ===== Okno: potvrzení smazání ===== -->
+    <!--Potvrzení smazání -->
     <dialog id="dialog-smazat" aria-labelledby="smazat-nadpis"
             class="m-auto w-[min(26rem,calc(100%-2rem))] rounded-blob border-2 border-cream-dark bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
         <form method="post" action="/Smazat" class="flex flex-col items-center p-7 text-center">

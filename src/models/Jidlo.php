@@ -49,6 +49,35 @@ class Jidlo {
         $this->db->execute();
         return $this->db->results();
     }
+
+    const UPRAVITELNE_SLOUPCE = ['nazev', 'typ', 'popis', 'alergeny'];
+
+    public function updateValue($type, $val, $id) {
+        if (!in_array($type, self::UPRAVITELNE_SLOUPCE, true)) {
+            return false;
+        }
+
+        $this->db->query(
+            "UPDATE Jidla
+            SET `$type` = :val
+            WHERE id = :id"
+        );
+        $this->db->bind(':val', $val);
+        $this->db->bind(':id', $id);
+        $this->db->execute();
+        return true;
+    }
+
+    public function updateImg($id, $jmeno) {
+        $this->db->query(
+            "UPDATE Jidla
+            SET img = :val
+            WHERE id = :id"
+        );
+        $this->db->bind(':val', $jmeno);
+        $this->db->bind(':id', $id);
+        $this->db->execute();
+    }
 }
 
 ?>
