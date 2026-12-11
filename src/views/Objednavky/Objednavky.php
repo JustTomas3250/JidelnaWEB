@@ -48,7 +48,7 @@ $uzaverka   = Objednavky::uzaverka($vybrany);
 $lzeMenit   = Objednavky::lzeObjednat($vybrany);
 $csrf       = htmlspecialchars(Auth::csrfToken());
 
-$jeKucharka = $uzivatel['opravneni'] == 2;
+$jeKucharka = $uzivatel['opravneni'] == 2 || $uzivatel['opravneni'] == 3;
 
 ?>
 

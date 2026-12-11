@@ -1,0 +1,167 @@
+<?php /** @var array $data */
+
+use App\Core\Auth;
+
+$uzivatel = Auth::user();
+
+$csrf = htmlspecialchars(Auth::csrfToken());
+
+$uzivatele = $data['uzivatele'];
+$typ = $data['typ'];
+
+?>
+
+<section class="mb-10">
+    <h1 class="text-4xl md:text-5xl">Seznam uživatelů</h1>
+</section>
+
+<div class="mx-auto mb-4 flex w-full max-w-5xl">
+    <nav class="inline-flex gap-1 rounded-full border-2 border-cream-dark bg-white/80 p-1 shadow-[0_3px_0_0_var(--color-cream-dark)]">
+        <a href="/Uzivatele/stravnici" aria-pressed="<?= $typ == 1 ? 'true' : 'false' ?>"
+           class="rounded-full px-5 py-2 font-display font-semibold text-ink-soft transition hover:bg-peach/50 hover:text-ink
+                  aria-pressed:bg-tangerine aria-pressed:text-white aria-pressed:shadow-[0_3px_0_0_var(--color-tangerine-dark)]">
+            🍽️ strávníci
+        </a>
+        <a href="/Uzivatele/kuchari" aria-pressed="<?= $typ == 2 ? 'true' : 'false' ?>"
+           class="rounded-full px-5 py-2 font-display font-semibold text-ink-soft transition hover:bg-peach/50 hover:text-ink
+                  aria-pressed:bg-tangerine aria-pressed:text-white aria-pressed:shadow-[0_3px_0_0_var(--color-tangerine-dark)]">
+            👩‍🍳 kuchaři
+        </a>
+        <a href="/Uzivatele/admini" aria-pressed="<?= $typ == 3 ? 'true' : 'false' ?>"
+           class="rounded-full px-5 py-2 font-display font-semibold text-ink-soft transition hover:bg-peach/50 hover:text-ink
+                  aria-pressed:bg-tangerine aria-pressed:text-white aria-pressed:shadow-[0_3px_0_0_var(--color-tangerine-dark)]">
+            👤 admini
+        </a>
+    </nav>
+</div>
+
+<table class="card m-auto w-full max-w-5xl border-separate border-spacing-x-0 border-spacing-y-1.5 p-4 text-left
+              [&_th]:border-b-2 [&_th]:border-cream-dark [&_th]:px-4 [&_th]:pb-3 [&_th]:font-display [&_th]:text-sm [&_th]:font-semibold [&_th]:uppercase [&_th]:tracking-wide [&_th]:text-ink-soft">
+    <thead>
+        <th>jméno</th>
+        <th>e-mail</th>
+        <?php if ($typ == 1) : ?>
+            <th>velikost porce</th>
+            <th>stav konta</th>
+        <?php endif ?>
+        <th>akce</th>
+    </thead>
+    <tbody class="[&_tr]:transition-colors [&_tr]:bg-cream/70 [&_tr:nth-child(even)]:bg-cream-dark/45 [&_tr:hover]:bg-peach/60
+                  [&_td]:px-4 [&_td]:py-3 [&_td]:text-ink
+                  [&_td:first-child]:rounded-l-2xl [&_td:first-child]:font-semibold [&_td:last-child]:rounded-r-2xl
+                  [&_td:nth-child(2)]:text-ink-soft [&_td:nth-child(4)]:font-semibold [&_td:nth-child(4)]:tabular-nums">
+        <?php foreach ($uzivatele as $u) : ?>
+            <tr>
+                <td id="jmeno_<?= $u['id'] ?>"><?= $u['jmeno'] ?></td>
+                <td id="email_<?= $u['id'] ?>"><?= $u['email'] ?></td>
+                <?php if ($typ == 1) : ?>
+                    <td id="porce_<?= $u['id'] ?>"><?= $u['velikost_porce'] ?></td>
+                    <td><?= $u['stav_konta'] ?></td>
+                <?php endif ?>
+                <td>
+                    <button data-user="<?= $u['id'] ?>" class="btn btn-soft border-2 border-cream-dark py-2 text-sm">
+                        Upravit
+                    </button>
+                </td>
+            </tr>
+        <?php endforeach ?>
+    </tbody>
+</table>
+
+<dialog id="dialog-user"
+        class="m-auto w-[min(40rem,calc(100%-2rem))] overflow-hidden rounded-blob border-2 border-cream-dark bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
+    <form method="post" id="dialogForm" class="flex flex-col items-center p-7 text-center">
+        <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
+        <input type="hidden" name="uzivatel_id" id="uzivatel_id">
+
+        <h3 id="smazat-nadpis" class="mt-4 text-2xl">Úprava uživatele</h3>
+
+        <label class="flex w-full gap-2 items-center mt-2">
+            <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Jméno a příjmení*:</span>
+            <input id="input_jmeno" type="text" class="input" name="jmeno" required autofocus placeholder="Jan Novák"/>
+        </label>
+
+        <label class="flex w-full gap-2 items-center mt-2">
+            <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">E-mail*:</span>
+            <input id="input_email" type="text" class="input" name="email" required placeholder="novak@students.skola.cz"/>
+        </label>
+
+        <label class="flex w-full gap-2 items-center mt-2">
+            <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Velikost porce*:</span>
+            <input id="input_porce" type="number" class="input" name="porce" required min="1" max="3" step="1"/>
+        </label>
+
+        <label class="flex w-full gap-2 items-center mt-2">
+            <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Oprávnění*:</span>
+            <select id="input_prava" class="input cursor-pointer" name="prava" required>
+                <option value="1">🍽️ Strávník</option>
+                <option value="2">👩‍🍳 Kuchař</option>
+            </select>
+        </label>
+            
+        <p id="dialog_error" class="mt-2 text-red-600"></p>
+
+        <div class="mt-6 flex w-full gap-3">
+            <button type="button" dialog-zavrit class="btn btn-soft flex-1 border-2 border-cream-dark" autofocus>Zrušit</button>
+            <button type="button" id="submitDialog"
+                class="btn flex-1 bg-green-600 text-white shadow-[0_4px_0_0_#378542] hover:bg-[#189729] active:shadow-none disabled:bg-gray-500 disabled:shadow-[0_4px_0_0_#676767]">
+                Přidat
+            </button>
+        </div>
+    </form>
+</dialog>
+
+<script>
+(() => {
+    document.querySelectorAll('[data-user]').forEach(u => u.addEventListener('click', () => {
+        let id = u.dataset.user
+
+        document.getElementById('input_jmeno').value = document.getElementById('input_jmeno').placeholder = document.getElementById(`jmeno_${id}`).textContent;
+        document.getElementById('input_email').value = document.getElementById('input_email').placeholder = document.getElementById(`email_${id}`).textContent;
+        document.getElementById('input_porce').value = document.getElementById(`porce_${id}`).textContent;
+        document.getElementById('input_prava').value = <?= $typ ?>;
+
+        document.getElementById('dialogForm').action = '/UpravitUzivatele';
+        document.getElementById('uzivatel_id').value = id;
+
+        document.getElementById('dialog-user').showModal();
+    }));
+
+    document.querySelector('[dialog-zavrit]').addEventListener('click', () => {
+        document.getElementById('dialog-user').close();
+    });
+
+    document.getElementById('submitDialog').addEventListener('click', () => {
+        const form = document.getElementById('dialogForm');
+        if (!form.reportValidity()) return;
+
+        let error = document.getElementById('dialog_error').textContent;
+        error = '';
+
+        let jmeno = document.getElementById('input_jmeno').value;
+        let email = document.getElementById('input_email').value;
+        let porce = Number(document.getElementById('input_porce').value);
+        let prava = Number(document.getElementById('input_prava').value);
+
+        if (jmeno.length > 100) {
+            error = 'Jméno je moc dlouhé (může být max. 100 znaků)';
+            return;
+        }
+        if (email.length > 100) {
+            error = 'E-mail je moc dlouhý (může být max. 255 znaků)';
+            return;
+        }
+
+        if (!Number.isInteger(porce) || porce < 1 || porce > 3) {
+            error = `Prosím zadejte platnou velikost porce`;
+            return;
+        }
+        if (!Number.isInteger(prava) || prava < 1 || prava > 2) {
+            error = `Prosím zadejte platná práva`;
+            return;
+        }
+
+        form.submit();
+    })
+})();
+</script>

@@ -7,7 +7,7 @@ $uzivatel = Auth::user();
 
 $csrf = htmlspecialchars(Auth::csrfToken());
 
-$jeKucharka = $uzivatel['opravneni'] == 2;
+$jeKucharka = $uzivatel['opravneni'] == 2 || $uzivatel['opravneni'] == 3;
 ?>
 <section class="mb-8">
     <h1 class="text-4xl md:text-5xl">Seznam jídel 🍲</h1>

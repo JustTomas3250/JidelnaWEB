@@ -6,15 +6,16 @@ use App\Core\Auth;
 
 $uzivatel = Auth::user();
 $porce = [1 => '7–10 let', 2 => '11–14 let', 3 => '15+ let'];
-$opravneni = [1 => 'strávník', 2 => 'kuchař'];
+$opravneni = [1 => 'strávník', 2 => 'kuchař', 3 => 'admin'];
 
 // první část URL (např. "Jidla" z "/Jidla" i z "/Jidlo/2") – pro zvýraznění aktivní položky menu
 $aktualniStranka = explode('/', trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH), '/'))[0];
 
 $menu = [
-    ''           => ['label' => 'Nástěnka',     'ikona' => '🏠', 'aktivni' => [''],          'auth' => [1, 2]],
-    'Objednavky' => ['label' => 'Objednávky',   'ikona' => '🕰️', 'aktivni' => ['Objednavky'],'auth' => [1, 2]],
-    'Jidla'      => ['label' => 'Všechna jídla','ikona' => '🍲', 'aktivni' => ['Jidla'],     'auth' => [1, 2]],
+    ''                      => ['label' => 'Nástěnka',     'ikona' => '🏠', 'aktivni' => [''],          'auth' => [1, 2, 3]],
+    'Objednavky'            => ['label' => 'Objednávky',   'ikona' => '🕰️', 'aktivni' => ['Objednavky'],'auth' => [1, 2, 3]],
+    'Jidla'                 => ['label' => 'Všechna jídla','ikona' => '🍲', 'aktivni' => ['Jidla'],     'auth' => [1, 2, 3]],
+    'Uzivatele/stravnici'   => ['label' => 'Uživatelé',    'ikona' => '👤', 'aktivni' => ['Uzivatele'], 'auth' => [3]]
 ];
 ?>
 <!DOCTYPE html>

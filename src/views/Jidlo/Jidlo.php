@@ -7,7 +7,7 @@ $uzivatel = Auth::user();
 
 $csrf = htmlspecialchars(Auth::csrfToken());
 
-$jeKucharka = $uzivatel['opravneni'] == 2;
+$jeKucharka = $uzivatel['opravneni'] == 2 || $uzivatel['opravneni'] == 3;
 
 $maImg = $jidlo['img'] != '/data/jidla/default.png';
 ?>
@@ -94,10 +94,12 @@ $maImg = $jidlo['img'] != '/data/jidla/default.png';
             <?php endif; ?>
         </div>
 
-        <button type="button" id="smazat-jidlo"
-                class="btn mt-6 w-full border-2 border-rose bg-rose/40 py-3 hover:bg-rose">
-            🗑️ Smazat jídlo
-        </button>
+        <?php if ($jeKucharka) : ?>
+            <button type="button" id="smazat-jidlo"
+                    class="btn mt-6 w-full border-2 border-rose bg-rose/40 py-3 hover:bg-rose">
+                🗑️ Smazat jídlo
+            </button>
+        <?php endif ?>
     </div>
 </article>
 

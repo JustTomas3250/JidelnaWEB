@@ -20,6 +20,10 @@ services:
         - action: sync
           path: ./src
           target: /var/www/html
+          # fotky jsou připojené přes volume níže – synchronizovat je i watchem
+          # by vytvořilo nekonečnou smyčku (zápis → změna → zápis …)
+          ignore:
+            - public/data/jidla/
     volumes:
       - ./src/public/data/jidla:/var/www/html/public/data/jidla
   db:
