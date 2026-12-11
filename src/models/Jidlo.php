@@ -41,6 +41,15 @@ class Jidlo {
         $this->db->execute();
     }
 
+    public function delete($id) {
+        $this->db->query(
+            "DELETE FROM Jidla
+            WHERE id = :id"
+        );
+        $this->db->bind(':id', $id);
+        $this->db->execute();
+    }
+
     /**
      * Všechna jídla i s informací o vaření vzhledem k danému dni:
      * - naposledy = kdy se jídlo naposledy vařilo před tímto dnem (null = ještě nikdy)

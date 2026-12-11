@@ -97,6 +97,26 @@ class JidloController extends Controller {
         $this->redirect('/Jidla');
     }
 
+    public function smazat() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Jidla');
+        }
+
+        $jidloModel = $this->loadModel('Jidlo');
+
+        $jidloId = $_POST['jidlo_id'];
+
+        $jidlo = $jidloModel->get($jidloId);
+
+        if ($jidlo['img'] != null) {
+            unlink("../public/data/jidla/" . $jidlo['img']);
+        }
+
+        $jidloModel->delete($jidloId);
+
+        $this->redirect('/Jidla');
+    }
+
     public function zmenit() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
             $this->redirect('/Jidla');

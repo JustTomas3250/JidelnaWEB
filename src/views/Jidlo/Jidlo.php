@@ -30,67 +30,74 @@ $maImg = $jidlo['img'] != '/data/jidla/default.png';
         <?php endif ?>
     </div>
 
-    <div class="card">
-        <?php if (!empty($jidlo['typ'])) : ?>
-            <span class="chip bg-lemon"><?= $jidlo['typ'] ?></span>
-        <?php endif ?>
-        <?php if ($jeKucharka) : ?>
-            <button type="button"
-                    class="btn p-2 text-sm bg-black/5 hover:bg-black/15"
-                    data-text="Změnit typ jídla"
-                    data-type="typ"
-                    data-value="<?= $jidlo['typ'] ?>">
-                ✒️ upravit typ
-            </button>
-        <?php endif ?>
-
-        <h1 class="mt-3 text-4xl">
-            <?= $jidlo['nazev'] ?>
-
+    <div>
+        <div class="card">
+            <?php if (!empty($jidlo['typ'])) : ?>
+                <span class="chip bg-lemon"><?= $jidlo['typ'] ?></span>
+            <?php endif ?>
             <?php if ($jeKucharka) : ?>
                 <button type="button"
                         class="btn p-2 text-sm bg-black/5 hover:bg-black/15"
-                        data-text="Změnit název jídla"
-                        data-type="nazev"
-                        data-value="<?= $jidlo['nazev'] ?>">
-                    ✒️ upravit název
+                        data-text="Změnit typ jídla"
+                        data-type="typ"
+                        data-value="<?= $jidlo['typ'] ?>">
+                    ✒️ upravit typ
                 </button>
             <?php endif ?>
-        </h1>
-
-        <?php if (!empty($jidlo['popis']) || $jeKucharka) : ?>
-            <p class="mt-3 text-lg text-ink-soft">
-                <?= $jidlo['popis'] ?>
-
-                <?php if ($jeKucharka) : ?>
-                    <button type="button"
-                            class="btn p-2 text-sm text-black bg-black/5 hover:bg-black/15"
-                            data-text="Změnit popis jídla"
-                            data-type="popis"
-                            data-value="<?= $jidlo['popis'] ?>">
-                        ✒️ upravit popis
-                    </button>
-                <?php endif ?>
-            </p>
-        <?php endif; ?>
-
-        <?php if (!empty($jidlo['alergeny']) || $jeKucharka) : ?>
-            <h2 class="mt-6 text-lg">Alergeny</h2>
-            <div class="mt-2 flex flex-wrap gap-2">
-                <?php foreach (array_filter(array_map('trim', explode(',', $jidlo['alergeny']))) as $alergen) : ?>
-                    <span class="grid size-9 place-items-center rounded-full bg-rose font-bold"><?= $alergen ?></span>
-                <?php endforeach; ?>
+    
+            <h1 class="mt-3 text-4xl">
+                <?= $jidlo['nazev'] ?>
+    
                 <?php if ($jeKucharka) : ?>
                     <button type="button"
                             class="btn p-2 text-sm bg-black/5 hover:bg-black/15"
-                            data-text="Změnit alergeny jídla"
-                            data-type="alergeny"
-                            data-value="<?= $jidlo['alergeny'] ?>">
-                        ✒️ upravit alergeny
+                            data-text="Změnit název jídla"
+                            data-type="nazev"
+                            data-value="<?= $jidlo['nazev'] ?>">
+                        ✒️ upravit název
                     </button>
                 <?php endif ?>
-            </div>
-        <?php endif; ?>
+            </h1>
+    
+            <?php if (!empty($jidlo['popis']) || $jeKucharka) : ?>
+                <p class="mt-3 text-lg text-ink-soft">
+                    <?= $jidlo['popis'] ?>
+    
+                    <?php if ($jeKucharka) : ?>
+                        <button type="button"
+                                class="btn p-2 text-sm text-black bg-black/5 hover:bg-black/15"
+                                data-text="Změnit popis jídla"
+                                data-type="popis"
+                                data-value="<?= $jidlo['popis'] ?>">
+                            ✒️ upravit popis
+                        </button>
+                    <?php endif ?>
+                </p>
+            <?php endif; ?>
+    
+            <?php if (!empty($jidlo['alergeny']) || $jeKucharka) : ?>
+                <h2 class="mt-6 text-lg">Alergeny</h2>
+                <div class="mt-2 flex flex-wrap gap-2">
+                    <?php foreach (array_filter(array_map('trim', explode(',', $jidlo['alergeny']))) as $alergen) : ?>
+                        <span class="grid size-9 place-items-center rounded-full bg-rose font-bold"><?= $alergen ?></span>
+                    <?php endforeach; ?>
+                    <?php if ($jeKucharka) : ?>
+                        <button type="button"
+                                class="btn p-2 text-sm bg-black/5 hover:bg-black/15"
+                                data-text="Změnit alergeny jídla"
+                                data-type="alergeny"
+                                data-value="<?= $jidlo['alergeny'] ?>">
+                            ✒️ upravit alergeny
+                        </button>
+                    <?php endif ?>
+                </div>
+            <?php endif; ?>
+        </div>
+
+        <button type="button" id="smazat-jidlo"
+                class="btn mt-6 w-full border-2 border-rose bg-rose/40 py-3 hover:bg-rose">
+            🗑️ Smazat jídlo
+        </button>
     </div>
 </article>
 
@@ -153,15 +160,13 @@ $maImg = $jidlo['img'] != '/data/jidla/default.png';
     <!--smazání fotky-->
     <dialog id="dialog-smazat"
             class="m-auto w-[min(26rem,calc(100%-2rem))] rounded-blob border-2 border-cream-dark bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
-        <form method="post" action="/SmazatFotku" class="flex flex-col items-center p-7 text-center">
+        <form method="post" id="smazat-form" class="flex flex-col items-center p-7 text-center">
             <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
             <input type="hidden" name="jidlo_id" value="<?= $jidlo['id'] ?>">
 
             <span class="grid size-16 place-items-center rounded-full bg-rose text-3xl" aria-hidden="true">🗑️</span>
-            <h3 id="smazat-nadpis" class="mt-4 text-2xl">Smazat fotku?</h3>
-            <p class="mt-2 text-ink-soft">
-                Opravdu si přejete tuto fotku navždy smazat?
-            </p>
+            <h3 id="smazat-nadpis" class="mt-4 text-2xl"></h3>
+            <p id="smazat-popis" class="mt-2 text-ink-soft"></p>
 
             <div class="mt-6 flex w-full gap-3">
                 <button type="button" dialog-zavrit class="btn btn-soft flex-1 border-2 border-cream-dark" autofocus>Ne, nechat</button>
@@ -205,9 +210,9 @@ $maImg = $jidlo['img'] != '/data/jidla/default.png';
                 let alergeny = val.split(',');
                 let duplicity = [];
                 for (let i = 0; i < alergeny.length; i++) {
-                    let a = Number(alergeny[i]);
+                    let a = Number(alergeny[i].trim());
 
-                    if (!/^-?\d+$/.test(alergeny[i]) || !Number.isInteger(a) || a < 1 || a > 14 || duplicity.includes(a)) {
+                    if (!/^-?\d+$/.test(alergeny[i].trim()) || !Number.isInteger(a) || a < 1 || a > 14 || duplicity.includes(a)) {
                         disableSubmit(true, `Neplatné alergeny`);
                         break;
                     }
@@ -266,6 +271,18 @@ $maImg = $jidlo['img'] != '/data/jidla/default.png';
         // smazat fotku
 
         document.getElementById('deletePhoto').addEventListener('click', () => {
+            document.getElementById('smazat-nadpis').textContent = "Smazat fotku?";
+            document.getElementById('smazat-popis').textContent = "Opravdu si přejete tuto fotku navždy smazat?";
+            document.getElementById('smazat-form').action = "/SmazatFotku";
+            document.getElementById('dialog-smazat').showModal();
+        });
+
+        // smazat celé jídlo
+
+        document.getElementById('smazat-jidlo').addEventListener('click', () => {
+            document.getElementById('smazat-nadpis').textContent = "Smazat jídlo?";
+            document.getElementById('smazat-popis').innerHTML = "Opravdu si přejete smazat celé jídlo <b><?= $jidlo['nazev'] ?></b>?";
+            document.getElementById('smazat-form').action = "/SmazatJidlo";
             document.getElementById('dialog-smazat').showModal();
         });
     })();

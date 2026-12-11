@@ -166,9 +166,9 @@ $jeKucharka = $uzivatel['opravneni'] == 2;
                 alergeny = alergeny.split(',')
                 let duplicity = [];
                 for (let i = 0; i < alergeny.length; i++) {
-                    let a = Number(alergeny[i]);
+                    let a = Number(alergeny[i].trim());
     
-                    if (!/^-?\d+$/.test(alergeny[i]) || !Number.isInteger(a) || a < 1 || a > 14 || duplicity.includes(a)) {
+                    if (!/^-?\d+$/.test(alergeny[i].trim()) || !Number.isInteger(a) || a < 1 || a > 14 || duplicity.includes(a)) {
                         document.getElementById('dialog_error').textContent = `Prosím zadejte platné alergeny`;
                         return;
                     }
