@@ -242,8 +242,6 @@ $maImg = $jidlo['img'] != '/data/jidla/default.png';
         document.getElementById('foto').addEventListener('input', (e) => {
             let val = e.target.value;
 
-            console.log(val)
-
             if (val == '') {
                 disableSubmitFoto(true, 'vyberte prosím soubor');
                 return;

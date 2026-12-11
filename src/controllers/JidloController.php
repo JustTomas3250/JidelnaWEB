@@ -43,6 +43,60 @@ class JidloController extends Controller {
         return "/data/jidla/$img";
     }
 
+    /**
+     * Bezpečný a unikátní název souboru pro fotku jídla.
+     * "Svíčková na smetaně" → "svickova-na-smetane-3fa9c1b2.jpg"
+     */
+    private function nazevFotky($nazevJidla, $pripona)
+    {
+        // diakritika pryč, vše kromě písmen a číslic → pomlčka, malá písmena
+        $slug = iconv('UTF-8', 'ASCII//TRANSLIT', $nazevJidla) ?: '';
+        $slug = strtolower(trim(preg_replace('/[^A-Za-z0-9]+/', '-', $slug), '-'));
+        $slug = substr($slug, 0, 40) ?: 'jidlo';
+
+        // náhodná koncovka zajistí unikátnost (i u dvou jídel se stejným názvem)
+        return "$slug-" . bin2hex(random_bytes(4)) . ".$pripona";
+    }
+
+    public function pridat() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Jidla');
+        }
+
+        $jidloModel = $this->loadModel('Jidlo');
+
+        $nazev = $_POST['nazev'];
+        $typ = $_POST['typ'];
+        $popis = $_POST['popis'] ?? null;
+        $alergeny = $_POST['alergeny'] ?? null;
+        $fotka = $_FILES['fotka'] ?? null;
+
+        $jeFotka = true;
+
+        $povolene = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
+        $nazevFotky = '';
+        if (!$fotka || $fotka['error'] !== UPLOAD_ERR_OK) {
+            $jeFotka = false;
+        }
+        else {
+            $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($fotka['tmp_name']);
+            if (!isset($povolene[$mime])) {
+                $jeFotka = false;
+            }
+            else {
+                $nazevFotky = $this->nazevFotky($nazev, $povolene[$mime]);
+            }
+        }
+
+        if ($jeFotka && !move_uploaded_file($fotka['tmp_name'], "../public/data/jidla/$nazevFotky")) {
+            $jeFotka = false;
+        }
+
+        $jidloModel->insert($nazev, $typ, $popis, $alergeny, $jeFotka ? $nazevFotky : null);
+
+        $this->redirect('/Jidla');
+    }
+
     public function zmenit() {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
             $this->redirect('/Jidla');
@@ -77,12 +131,13 @@ class JidloController extends Controller {
             $this->redirect("/Jidlo/$jidloId");
         }
 
-        $nazev = "jidlo-$jidloId-" . bin2hex(random_bytes(4)) . '.' . $povolene[$mime];
-
         $jidloModel = $this->loadModel('Jidlo');
+        $jidlo = $jidloModel->get($jidloId);
+
+        $nazev = $this->nazevFotky($jidlo['nazev'], $povolene[$mime]);
 
         if (move_uploaded_file($fotka['tmp_name'], "../public/data/jidla/$nazev")) {
-            $oldImg = $jidloModel->get($jidloId)['img'];
+            $oldImg = $jidlo['img'];
             unlink("../public/data/jidla/$oldImg");
 
             $jidloModel->updateImg($jidloId, $nazev);

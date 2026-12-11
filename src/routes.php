@@ -4,6 +4,7 @@ $routes = [
     '' =>           ['controller' => 'NastenkaController',      'method' => 'index',        'params' => 0, 'auth' => [1, 2]],
     'Jidla' =>      ['controller' => 'JidloController',         'method' => 'index',        'params' => 0, 'auth' => [1, 2]],
     'Jidlo' =>      ['controller' => 'JidloController',         'method' => 'jidlo',        'params' => 1, 'auth' => [1, 2]],
+    'PridatJidlo'=> ['controller' => 'JidloController',         'method' => 'pridat',       'params' => 0, 'auth' => [2]],
     'ZmenitText' => ['controller' => 'JidloController',         'method' => 'zmenit',       'params' => 0, 'auth' => [2]],
     'ZmenitFotku'=> ['controller' => 'JidloController',         'method' => 'upravitFoto',  'params' => 0, 'auth' => [2]],
     'SmazatFotku'=> ['controller' => 'JidloController',         'method' => 'smazatFoto',   'params' => 0, 'auth' => [2]],

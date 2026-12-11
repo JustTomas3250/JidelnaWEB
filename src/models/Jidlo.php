@@ -28,6 +28,19 @@ class Jidlo {
         return $this->db->result();
     }
 
+    public function insert($nazev, $typ, $popis = null, $alergeny = null, $fotka = null) {
+        $this->db->query(
+            "INSERT INTO Jidla (nazev, typ, popis, alergeny, img)
+            VALUES (:nazev, :typ, :popis, :alergeny, :fotka)"
+        );
+        $this->db->bind(':nazev', $nazev);
+        $this->db->bind(':typ', $typ);
+        $this->db->bind(':popis', $popis);
+        $this->db->bind(':alergeny', $alergeny);
+        $this->db->bind(':fotka', $fotka);
+        $this->db->execute();
+    }
+
     /**
      * Všechna jídla i s informací o vaření vzhledem k danému dni:
      * - naposledy = kdy se jídlo naposledy vařilo před tímto dnem (null = ještě nikdy)
