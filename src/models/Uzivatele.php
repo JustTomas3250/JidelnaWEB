@@ -72,6 +72,18 @@ class Uzivatele {
         $this->db->bind(":prava", $prava);
         $this->db->execute();
     }
+
+    // Nastaví heslo na výchozí a vynutí jeho změnu při dalším přihlášení.
+    public function resetovatHeslo($id, $heslo) {
+        $this->db->query(
+            "UPDATE Uzivatele
+            SET heslo = :heslo, prvni_prihlaseni = 1
+            WHERE id = :id"
+        );
+        $this->db->bind(":heslo", $heslo);
+        $this->db->bind(":id", $id);
+        $this->db->execute();
+    }
 }
 
 ?>

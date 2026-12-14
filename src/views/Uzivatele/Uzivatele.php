@@ -18,6 +18,12 @@ $upravy = $typ != 3 || $prava == 4;
     <h1 class="text-4xl md:text-5xl">Seznam uživatelů</h1>
 </section>
 
+<?php if (!empty($data['zprava'])) : ?>
+    <p class="mx-auto mb-4 w-full max-w-5xl rounded-2xl bg-mint px-4 py-3 font-semibold" role="status">
+        ✅ <?= htmlspecialchars($data['zprava']) ?>
+    </p>
+<?php endif ?>
+
 <div class="mx-auto mb-4 flex w-full max-w-5xl">
     <nav class="inline-flex gap-1 rounded-full border-2 border-cream-dark bg-white/80 p-1 shadow-[0_3px_0_0_var(--color-cream-dark)]">
         <a href="/Uzivatele/stravnici" aria-pressed="<?= $typ == 1 ? 'true' : 'false' ?>"
@@ -64,9 +70,13 @@ $upravy = $typ != 3 || $prava == 4;
                     <td><?= $u['stav_konta'] ?></td>
                 <?php endif ?>
                 <?php if ($upravy) : ?>
-                    <td>
+                    <td class="whitespace-nowrap">
                         <button data-user="<?= $u['id'] ?>" class="btn btn-soft border-2 border-cream-dark py-2 text-sm">
                             Upravit
+                        </button>
+                        <button type="button" data-reset="<?= $u['id'] ?>" data-jmeno="<?= htmlspecialchars($u['jmeno']) ?>"
+                                class="btn border-2 border-rose bg-rose/40 py-2 text-sm hover:bg-rose">
+                            🔑 Resetovat heslo
                         </button>
                     </td>
                 <?php endif ?>
@@ -132,8 +142,38 @@ $upravy = $typ != 3 || $prava == 4;
     </form>
 </dialog>
 
+<!-- potvrzení resetu hesla -->
+<dialog id="dialog-reset"
+        class="m-auto w-[min(26rem,calc(100%-2rem))] rounded-blob border-2 border-cream-dark bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
+    <form method="post" action="/ResetovatHeslo" class="flex flex-col items-center p-7 text-center">
+        <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
+        <input type="hidden" name="uzivatel_id" id="reset_id">
+
+        <span class="grid size-16 place-items-center rounded-full bg-rose text-3xl" aria-hidden="true">🔑</span>
+        <h3 class="mt-4 text-2xl">Resetovat heslo?</h3>
+        <p class="mt-2 text-ink-soft">
+            Opravdu si přejete obnovit heslo uživatele <strong id="reset_jmeno" class="text-ink"></strong> na výchozí?
+            Při dalším přihlášení si ho bude muset změnit.
+        </p>
+
+        <div class="mt-6 flex w-full gap-3">
+            <button type="button" data-reset-zavrit class="btn btn-soft flex-1 border-2 border-cream-dark" autofocus>Ne, nechat</button>
+            <button type="submit" class="btn flex-1 bg-[#d9534f] text-white shadow-[0_4px_0_0_#a33b37] hover:bg-[#c9433f] active:shadow-none">Ano, resetovat</button>
+        </div>
+    </form>
+</dialog>
+
 <script>
 (() => {
+    // reset hesla
+    const dReset = document.getElementById('dialog-reset');
+    document.querySelectorAll('[data-reset]').forEach(b => b.addEventListener('click', () => {
+        document.getElementById('reset_id').value = b.dataset.reset;
+        document.getElementById('reset_jmeno').textContent = '„' + b.dataset.jmeno + '“';
+        dReset.showModal();
+    }));
+    document.querySelector('[data-reset-zavrit]').addEventListener('click', () => dReset.close());
+
     document.querySelectorAll('[data-user]').forEach(u => u.addEventListener('click', () => {
         let id = u.dataset.user
         let typ = <?= $typ ?>
