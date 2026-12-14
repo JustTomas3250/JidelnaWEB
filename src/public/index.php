@@ -1,6 +1,6 @@
 <?php
 
-// Autoloader: namespace App\Core\Database -> src/core/Database.php
+// Autoloader: App\Core\Database → src/core/Database.php
 spl_autoload_register(function (string $class) {
     $map = [
         'App\\Core\\'        => __DIR__ . '/../core/',
@@ -19,11 +19,20 @@ spl_autoload_register(function (string $class) {
     }
 });
 
+// Bezpečný výpis textu do HTML
+function e($text) {
+    return htmlspecialchars((string) $text, ENT_QUOTES);
+}
+
 use App\Core\App;
 use App\Core\Auth;
 
+// Skryté pole s CSRF tokenem – patří do každého POST formuláře (ověřuje ho App).
+function csrf() {
+    return '<input type="hidden" name="csrf_token" value="' . e(Auth::csrfToken()) . '">';
+}
+
+date_default_timezone_set('Europe/Prague');
 Auth::startSession();
 
-$app = new App();
-
-?>
+new App();

@@ -3,66 +3,60 @@
 namespace App\Core;
 
 class App {
-    protected $controller = 'JidloController';
-    protected $method = 'index';
-    protected $params = [];
+    // stránky, na které smí uživatel, který si ještě nezměnil výchozí heslo
+    const BEZ_ZMENY_HESLA = ['Ucet', 'ZmenitHeslo', 'Odhlaseni', 'Prihlaseni', 'Error'];
 
     public function __construct()
     {
-        $urlParts = $this->parseUrl();
-
         require_once '../routes.php';
 
-        $urlSet = false;
+        $casti = explode('/', trim($_GET['url'] ?? '', '/'));
 
-        for ($i = 0; $i < count($urlParts); $i++) {
-            $route = join('/', array_slice($urlParts, 0, $i + 1));
-
-            if (isset($routes[$route]) && $routes[$route]['params'] == (count($urlParts) - $i - 1)) {
-                $this->controller = $routes[$route]['controller'];
-                $this->method = $routes[$route]['method'];
-                $this->params = array_slice($urlParts, $i + 1);
-                $auth = $routes[$route]['auth'];
-                $urlSet = true;
+        // hledá nejkratší cestu, za kterou zbývá přesně tolik částí URL, kolik má routa parametrů
+        $route = null;
+        for ($i = 1; $i <= count($casti); $i++) {
+            $cesta = implode('/', array_slice($casti, 0, $i));
+            if (isset($routes[$cesta]) && $routes[$cesta]['params'] === count($casti) - $i) {
+                $route = $routes[$cesta];
+                $params = array_slice($casti, $i);
                 break;
             }
         }
 
-        if (!$urlSet) {
-            header('Location: /Error');
-            return;
+        if (!$route) {
+            $this->redirect('/Error');
         }
 
-        if (!in_array(0, $auth) && !Auth::check()) {
-            header('Location: /Prihlaseni');
-            exit;
+        if (!in_array(0, $route['auth']) && !Auth::check()) {
+            $this->redirect('/Prihlaseni');
         }
 
-        if (!in_array(Auth::getAuthNum(), $auth)) {
-            header('Location: /Error');
-            return;
+        if (!in_array(Auth::getAuthNum(), $route['auth'])) {
+            $this->redirect('/Error');
         }
 
-        // první přihlášení – dokud si uživatel nezmění heslo, pustíme ho jen na stránku účtu
-        $bezZmenyHesla = ['Ucet', 'ZmenitHeslo', 'Odhlaseni', 'Prihlaseni', 'Error'];
-        if (Auth::check() && !empty(Auth::user()['prvni_prihlaseni']) && !in_array($route, $bezZmenyHesla, true)) {
-            header('Location: /Ucet');
-            exit;
+        if (Auth::check() && Auth::user()['prvni_prihlaseni'] && !in_array($cesta, self::BEZ_ZMENY_HESLA, true)) {
+            $this->redirect('/Ucet');
         }
 
-        $controllerClass = 'App\\Controllers\\' . $this->controller;
-        $this->controller = new $controllerClass();
+        $jePost = $_SERVER['REQUEST_METHOD'] === 'POST';
 
-        call_user_func_array([$this->controller, $this->method], $this->params);
+        if (!empty($route['post']) && !$jePost) {
+            $this->redirect('/');
+        }
+
+        if ($jePost && !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $_SESSION['zprava'] = ['text' => 'Platnost formuláře vypršela, zkuste to prosím znovu.', 'chyba' => true];
+            $this->redirect('/' . ltrim(parse_url($_SERVER['HTTP_REFERER'] ?? '', PHP_URL_PATH) ?? '', '/'));
+        }
+
+        $controller = 'App\\Controllers\\' . $route['controller'];
+        (new $controller())->{$route['method']}(...$params);
     }
 
-    private function parseUrl()
+    private function redirect($url)
     {
-        if (isset($_GET['url'])) {
-            return explode('/', filter_var(rtrim($_GET['url'], '/'), FILTER_SANITIZE_URL));
-        }
-        return [''];
+        header('Location: ' . $url);
+        exit;
     }
 }
-
-?>

@@ -1,7 +1,6 @@
 -- Tabulka objednávek: kdo si který den objednal které jídlo z menu.
 -- Spojuje tabulky Uzivatele a Menu.
 
-USE jidelnadb;
 
 CREATE TABLE IF NOT EXISTS `Objednavky` (
   `id`           INT(11)     NOT NULL AUTO_INCREMENT,

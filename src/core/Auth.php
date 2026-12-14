@@ -24,11 +24,12 @@ class Auth {
         session_start();
     }
 
+    // True pokud přihlášeno
     public static function check() {
         return self::user() !== null;
     }
 
-    // Aktuálně přihlášený uživatel (čerstvě z DB – stav konta se může měnit).
+    // Aktuálně přihlášený uživatel (čerstvě z DB – oprávnění se může měnit).
     public static function user() {
         if (self::$user !== null) {
             return self::$user;
@@ -53,7 +54,6 @@ class Auth {
         $user = $model->getByEmail($email);
 
         if (!$user) {
-            password_verify($password, '$2y$10$usesomesillystringfore7hnbRJHxXVLeakoG8K30oukPsA.ztMG');
             return false;
         }
 
@@ -99,9 +99,13 @@ class Auth {
             && hash_equals($_SESSION['csrf_token'], $token);
     }
 
+    // 0 nepřihlášený, 1 strávník, 2 kuchař, 3 admin, 4 super admin
     public static function getAuthNum() {
         return self::user()['opravneni'] ?? 0;
     }
-}
 
-?>
+    // kuchař i admin spravují jídla a menu
+    public static function jeKuchar() {
+        return in_array(self::getAuthNum(), [2, 3]);
+    }
+}

@@ -12,48 +12,16 @@ class Jidlo {
         $this->db = new Database();
     }
 
-    // všechna jídla
-    public function getAll() {
-        $this->db->query("SELECT * FROM Jidla");
-        $this->db->execute();
-        return $this->db->results();
-    }
-
-    // jedno jídlo
     public function get($id)
     {
-        $this->db->query("SELECT * FROM Jidla WHERE id=:id");
+        $this->db->query("SELECT * FROM Jidla WHERE id = :id");
         $this->db->bind(':id', $id);
-        $this->db->execute();
         return $this->db->result();
-    }
-
-    public function insert($nazev, $typ, $popis = null, $alergeny = null, $fotka = null) {
-        $this->db->query(
-            "INSERT INTO Jidla (nazev, typ, popis, alergeny, img)
-            VALUES (:nazev, :typ, :popis, :alergeny, :fotka)"
-        );
-        $this->db->bind(':nazev', $nazev);
-        $this->db->bind(':typ', $typ);
-        $this->db->bind(':popis', $popis);
-        $this->db->bind(':alergeny', $alergeny);
-        $this->db->bind(':fotka', $fotka);
-        $this->db->execute();
-    }
-
-    public function delete($id) {
-        $this->db->query(
-            "DELETE FROM Jidla
-            WHERE id = :id"
-        );
-        $this->db->bind(':id', $id);
-        $this->db->execute();
     }
 
     /**
      * Všechna jídla i s informací o vaření vzhledem k danému dni:
-     * - naposledy = kdy se jídlo naposledy vařilo před tímto dnem (null = ještě nikdy)
-     * - v_menu    = 1, když je v menu přímo na tento den
+     * naposledy = kdy se naposledy vařilo před tímto dnem (null = nikdy), v_menu = 1, když je v menu přímo ten den.
      */
     public function getSNaposledy($datum)
     {
@@ -68,38 +36,50 @@ class Jidlo {
         );
         $this->db->bind(':datum1', $datum);
         $this->db->bind(':datum2', $datum);
-        $this->db->execute();
         return $this->db->results();
     }
 
-    const UPRAVITELNE_SLOUPCE = ['nazev', 'typ', 'popis', 'alergeny'];
-
-    public function updateValue($type, $val, $id) {
-        if (!in_array($type, self::UPRAVITELNE_SLOUPCE, true)) {
-            return false;
-        }
-
+    public function insert($nazev, $typ, $popis, $alergeny, $img)
+    {
         $this->db->query(
-            "UPDATE Jidla
-            SET `$type` = :val
-            WHERE id = :id"
+            "INSERT INTO Jidla (nazev, typ, popis, alergeny, img)
+            VALUES (:nazev, :typ, :popis, :alergeny, :img)"
         );
-        $this->db->bind(':val', $val);
-        $this->db->bind(':id', $id);
+        $this->db->bind(':nazev', $nazev);
+        $this->db->bind(':typ', $typ);
+        $this->db->bind(':popis', $popis);
+        $this->db->bind(':alergeny', $alergeny);
+        $this->db->bind(':img', $img);
         $this->db->execute();
-        return true;
     }
 
-    public function updateImg($id, $jmeno) {
+    public function update($id, $nazev, $typ, $popis, $alergeny)
+    {
         $this->db->query(
             "UPDATE Jidla
-            SET img = :val
+            SET nazev = :nazev, typ = :typ, popis = :popis, alergeny = :alergeny
             WHERE id = :id"
         );
-        $this->db->bind(':val', $jmeno);
+        $this->db->bind(':nazev', $nazev);
+        $this->db->bind(':typ', $typ);
+        $this->db->bind(':popis', $popis);
+        $this->db->bind(':alergeny', $alergeny);
+        $this->db->bind(':id', $id);
+        $this->db->execute();
+    }
+
+    public function updateImg($id, $img)
+    {
+        $this->db->query("UPDATE Jidla SET img = :img WHERE id = :id");
+        $this->db->bind(':img', $img);
+        $this->db->bind(':id', $id);
+        $this->db->execute();
+    }
+
+    public function delete($id)
+    {
+        $this->db->query("DELETE FROM Jidla WHERE id = :id");
         $this->db->bind(':id', $id);
         $this->db->execute();
     }
 }
-
-?>
