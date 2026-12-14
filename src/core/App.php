@@ -29,8 +29,7 @@ class App {
         }
 
         if (!$urlSet) {
-            http_response_code(404);
-            echo "404 - Route Not found!";
+            header('Location: /Error');
             return;
         }
 
@@ -40,8 +39,7 @@ class App {
         }
 
         if (!in_array(Auth::getAuthNum(), $auth)) {
-            http_response_code(404);
-            echo "404 - Route Not found!";
+            header('Location: /Error');
             return;
         }
 

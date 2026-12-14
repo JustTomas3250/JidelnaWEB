@@ -26,6 +26,10 @@ class JidloController extends Controller {
         $jidloModel = $this->loadModel("Jidlo");
 
         $jidlo = $jidloModel->get($id);
+
+        if (!$jidlo)
+            $this->redirect("/Error");
+
         $jidlo['img'] = $this->pathToImg($jidlo['img'] ?? '');
 
         $this->renderView('Jidlo/Jidlo', ["jidlo" => $jidlo], $jidlo['nazev']);
