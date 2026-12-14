@@ -1,7 +1,7 @@
 <?php
 
 $routes = [
-    '' =>                   ['controller' => 'NastenkaController',      'method' => 'index',        'params' => 0, 'auth' => [1, 2, 3]],
+    '' =>                   ['controller' => 'NastenkaController',      'method' => 'index',        'params' => 0, 'auth' => [1, 2, 3, 4]],
     'Jidla' =>              ['controller' => 'JidloController',         'method' => 'index',        'params' => 0, 'auth' => [1, 2, 3]],
     'Jidlo' =>              ['controller' => 'JidloController',         'method' => 'jidlo',        'params' => 1, 'auth' => [1, 2, 3]],
     'PridatJidlo'=>         ['controller' => 'JidloController',         'method' => 'pridat',       'params' => 0, 'auth' => [2, 3]],
@@ -14,11 +14,11 @@ $routes = [
     'Zrusit' =>             ['controller' => 'ObjednavkyController',    'method' => 'zrusit',       'params' => 0, 'auth' => [1]],
     'Smazat' =>             ['controller' => 'ObjednavkyController',    'method' => 'smazat',       'params' => 0, 'auth' => [2, 3]],
     'Pridat' =>             ['controller' => 'ObjednavkyController',    'method' => 'pridat',       'params' => 0, 'auth' => [2, 3]],
-    'Uzivatele' =>          ['controller' => 'UzivateleController',     'method' => 'index',        'params' => 1, 'auth' => [3]],
-    'UpravitUzivatele' =>   ['controller' => 'UzivateleController',     'method' => 'upravit',      'params' => 0, 'auth' => [3]],
-    'Prihlaseni' =>         ['controller' => 'AuthController',          'method' => 'login',        'params' => 0, 'auth' => [0, 1, 2, 3]],
-    'Odhlaseni' =>          ['controller' => 'AuthController',          'method' => 'logout',       'params' => 0, 'auth' => [0, 1, 2, 3]],
-    'Error' =>              ['controller' => 'ErrorController',         'method' => 'index',        'params' => 0, 'auth' => [0, 1, 2, 3]]
+    'Uzivatele' =>          ['controller' => 'UzivateleController',     'method' => 'index',        'params' => 1, 'auth' => [3, 4]],
+    'UpravitUzivatele' =>   ['controller' => 'UzivateleController',     'method' => 'upravit',      'params' => 0, 'auth' => [3, 4]],
+    'Prihlaseni' =>         ['controller' => 'AuthController',          'method' => 'login',        'params' => 0, 'auth' => [0, 1, 2, 3, 4]],
+    'Odhlaseni' =>          ['controller' => 'AuthController',          'method' => 'logout',       'params' => 0, 'auth' => [0, 1, 2, 3, 4]],
+    'Error' =>              ['controller' => 'ErrorController',         'method' => 'index',        'params' => 0, 'auth' => [0, 1, 2, 3, 4]]
 ];
 
 ?>

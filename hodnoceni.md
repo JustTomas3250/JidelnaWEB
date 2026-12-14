@@ -4,10 +4,10 @@
 | požadavky | body | splněno
 | --- | --- | --- |
 | **MVC architektura** (OOP min. pro M a C) | 1 - 5 | <mark>ano</mark>
-| **Responzivní design** (alespoň PC a mobil) | 3 - 5 | ne
+| **Responzivní design** (alespoň PC a mobil) | 3 - 5 | <mark>ano</mark>
 | **Kvalita webu** | 6 | ne
-| **Kvalita designu** | 2 - 7 | ne
-| **Hashování hesel** (Bcrypt, Argon2) | 1 | ne
+| **Kvalita designu** | 2 - 7 | <mark>ano</mark>
+| **Hashování hesel** (Bcrypt, Argon2) | 1 | <mark>ano</mark>
 | **Ošetření útoků** (SQL Injection, XSS) | 1 | ne
 | `dohromady` | `14 - 25`
 
@@ -15,10 +15,10 @@
 
 | požadavky | body | splněno
 | --- | --- | --- 
-| **předvedení do vánoc** (poslední cvičení) | 10 | ne
+| **předvedení do vánoc** (poslední cvičení) | 10 | <mark>ano</mark>
 | **SuperAdmin** ("neovlivnitelnost adminů") | 2 - 4 | ne
-| **Použití namespaces** | 1 | ne
-| **Unikátní názvy souborů po uploadu** | 2 | ne
+| **Použití namespaces** | 1 | <mark>ano</mark>
+| **Unikátní názvy souborů po uploadu** | 2 | <mark>ano</mark>
 | ???  další vychytávky | 1 | ne
 | **Bootstrap nebo jeho ekvivalent** | 2 - 4 | <mark>ano</mark>
 | **JavaScript a jQuery, popř. AngularJS** | 1 - 2 | ne
@@ -44,4 +44,4 @@
 | Nepřehledný kód, či bez komentářů	| až 5
 
 > je potřeba minimálně 20 bodů z 60 \
-> **Dohromady: 6 - 12**
+> **Dohromady: 25 - 38**

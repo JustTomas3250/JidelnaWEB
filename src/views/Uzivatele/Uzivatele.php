@@ -3,11 +3,14 @@
 use App\Core\Auth;
 
 $uzivatel = Auth::user();
+$prava = $uzivatel['opravneni'];
 
 $csrf = htmlspecialchars(Auth::csrfToken());
 
 $uzivatele = $data['uzivatele'];
 $typ = $data['typ'];
+
+$upravy = $typ != 3 || $prava == 4;
 
 ?>
 
@@ -44,7 +47,9 @@ $typ = $data['typ'];
             <th>velikost porce</th>
             <th>stav konta</th>
         <?php endif ?>
-        <th>akce</th>
+        <?php if ($upravy) : ?>
+            <th>akce</th>
+        <?php endif ?>
     </thead>
     <tbody class="[&_tr]:transition-colors [&_tr]:bg-cream/70 [&_tr:nth-child(even)]:bg-cream-dark/45 [&_tr:hover]:bg-peach/60
                   [&_td]:px-4 [&_td]:py-3 [&_td]:text-ink
@@ -58,11 +63,13 @@ $typ = $data['typ'];
                     <td id="porce_<?= $u['id'] ?>"><?= $u['velikost_porce'] ?></td>
                     <td><?= $u['stav_konta'] ?></td>
                 <?php endif ?>
-                <td>
-                    <button data-user="<?= $u['id'] ?>" class="btn btn-soft border-2 border-cream-dark py-2 text-sm">
-                        Upravit
-                    </button>
-                </td>
+                <?php if ($upravy) : ?>
+                    <td>
+                        <button data-user="<?= $u['id'] ?>" class="btn btn-soft border-2 border-cream-dark py-2 text-sm">
+                            Upravit
+                        </button>
+                    </td>
+                <?php endif ?>
             </tr>
         <?php endforeach ?>
     </tbody>
@@ -86,16 +93,21 @@ $typ = $data['typ'];
             <input id="input_email" type="text" class="input" name="email" required placeholder="novak@students.skola.cz"/>
         </label>
 
-        <label class="flex w-full gap-2 items-center mt-2">
-            <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Velikost porce*:</span>
-            <input id="input_porce" type="number" class="input" name="porce" required min="1" max="3" step="1"/>
-        </label>
+        <?php if ($typ == 1) : ?>
+            <label class="flex w-full gap-2 items-center mt-2">
+                <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Velikost porce*:</span>
+                <input id="input_porce" type="number" class="input" name="porce" required min="1" max="3" step="1"/>
+            </label>
+        <?php endif ?>
 
         <label class="flex w-full gap-2 items-center mt-2">
             <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Oprávnění*:</span>
             <select id="input_prava" class="input cursor-pointer" name="prava" required>
                 <option value="1">🍽️ Strávník</option>
                 <option value="2">👩‍🍳 Kuchař</option>
+                <?php if ($prava == 4) : ?>
+                    <option value="3">👤 Admin</option>
+                <?php endif ?>
             </select>
         </label>
             
@@ -115,11 +127,13 @@ $typ = $data['typ'];
 (() => {
     document.querySelectorAll('[data-user]').forEach(u => u.addEventListener('click', () => {
         let id = u.dataset.user
+        let typ = <?= $typ ?>
 
         document.getElementById('input_jmeno').value = document.getElementById('input_jmeno').placeholder = document.getElementById(`jmeno_${id}`).textContent;
         document.getElementById('input_email').value = document.getElementById('input_email').placeholder = document.getElementById(`email_${id}`).textContent;
-        document.getElementById('input_porce').value = document.getElementById(`porce_${id}`).textContent;
-        document.getElementById('input_prava').value = <?= $typ ?>;
+        if (typ == 1)
+            document.getElementById('input_porce').value = document.getElementById(`porce_${id}`).textContent;
+        document.getElementById('input_prava').value = typ
 
         document.getElementById('dialogForm').action = '/UpravitUzivatele';
         document.getElementById('uzivatel_id').value = id;
@@ -135,30 +149,33 @@ $typ = $data['typ'];
         const form = document.getElementById('dialogForm');
         if (!form.reportValidity()) return;
 
-        let error = document.getElementById('dialog_error').textContent;
-        error = '';
+        let error = document.getElementById('dialog_error');
+        error.textContent = '';
 
         let jmeno = document.getElementById('input_jmeno').value;
         let email = document.getElementById('input_email').value;
-        let porce = Number(document.getElementById('input_porce').value);
         let prava = Number(document.getElementById('input_prava').value);
 
         if (jmeno.length > 100) {
-            error = 'Jméno je moc dlouhé (může být max. 100 znaků)';
+            error.textContent = 'Jméno je moc dlouhé (může být max. 100 znaků)';
             return;
         }
         if (email.length > 100) {
-            error = 'E-mail je moc dlouhý (může být max. 255 znaků)';
+            error.textContent = 'E-mail je moc dlouhý (může být max. 255 znaků)';
             return;
         }
 
-        if (!Number.isInteger(porce) || porce < 1 || porce > 3) {
-            error = `Prosím zadejte platnou velikost porce`;
+        if (!Number.isInteger(prava) || prava < 1 || prava > <?= $prava == 4 ? 3 : 2 ?>) {
+            error.textContent = `Prosím zadejte platná práva`;
             return;
         }
-        if (!Number.isInteger(prava) || prava < 1 || prava > 2) {
-            error = `Prosím zadejte platná práva`;
-            return;
+
+        if (<?= $typ ?> == 1) {
+            let porce = Number(document.getElementById('input_porce').value);
+            if (!Number.isInteger(porce) || porce < 1 || porce > 3) {
+                error.textContent = `Prosím zadejte platnou velikost porce`;
+                return;
+            }
         }
 
         form.submit();
