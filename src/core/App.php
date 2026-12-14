@@ -43,6 +43,13 @@ class App {
             return;
         }
 
+        // první přihlášení – dokud si uživatel nezmění heslo, pustíme ho jen na stránku účtu
+        $bezZmenyHesla = ['Ucet', 'ZmenitHeslo', 'Odhlaseni', 'Prihlaseni', 'Error'];
+        if (Auth::check() && !empty(Auth::user()['prvni_prihlaseni']) && !in_array($route, $bezZmenyHesla, true)) {
+            header('Location: /Ucet');
+            exit;
+        }
+
         $controllerClass = 'App\\Controllers\\' . $this->controller;
         $this->controller = new $controllerClass();
 

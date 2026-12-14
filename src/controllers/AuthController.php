@@ -51,8 +51,55 @@ class AuthController extends Controller {
         $this->redirect('/');
     }
 
-    public function ucet() {
-        $this->renderView('Auth/Ucet');
+    // GET /Ucet – informace o uživateli a formulář pro změnu hesla
+    public function ucet()
+    {
+        // jednorázové zprávy po změně hesla (Post/Redirect/Get)
+        $chyba = $_SESSION['ucet_chyba'] ?? null;
+        $uspech = $_SESSION['ucet_uspech'] ?? null;
+        unset($_SESSION['ucet_chyba'], $_SESSION['ucet_uspech']);
+
+        $this->renderView('Auth/Ucet', [
+            'chyba'  => $chyba,
+            'uspech' => $uspech,
+        ], 'Účet');
+    }
+
+    // POST /ZmenitHeslo – změna hesla (při prvním přihlášení povinná)
+    public function zmenitHeslo()
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Ucet');
+        }
+
+        $soucasne = $_POST['soucasne_heslo'] ?? '';
+        $nove     = $_POST['nove_heslo'] ?? '';
+        $znovu    = $_POST['nove_heslo_znovu'] ?? '';
+
+        $model = $this->loadModel('Uzivatel');
+        $id = Auth::user()['id'];
+
+        $chyba = null;
+        if (!password_verify($soucasne, $model->getHash($id) ?? '')) {
+            $chyba = 'Současné heslo není správně.';
+        } elseif (mb_strlen($nove) < 8) {
+            $chyba = 'Nové heslo musí mít alespoň 8 znaků.';
+        } elseif ($nove !== $znovu) {
+            $chyba = 'Nová hesla se neshodují.';
+        } elseif ($nove === $soucasne) {
+            $chyba = 'Nové heslo musí být jiné než současné.';
+        }
+
+        if ($chyba) {
+            $_SESSION['ucet_chyba'] = $chyba;
+            $this->redirect('/Ucet');
+        }
+
+        $model->zmenHeslo($id, password_hash($nove, PASSWORD_DEFAULT));
+        session_regenerate_id(true);
+
+        $_SESSION['ucet_uspech'] = 'Heslo bylo úspěšně změněno.';
+        $this->redirect('/Ucet');
     }
 }
 

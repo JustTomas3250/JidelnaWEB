@@ -24,7 +24,7 @@ class Uzivatel {
     public function get($id)
     {
         $this->db->query(
-            "SELECT id, jmeno, email, velikost_porce, stav_konta, opravneni FROM Uzivatele WHERE id = :id"
+            "SELECT id, jmeno, email, velikost_porce, stav_konta, opravneni, prvni_prihlaseni FROM Uzivatele WHERE id = :id"
         );
         $this->db->bind(':id', $id);
         return $this->db->result();
@@ -34,6 +34,23 @@ class Uzivatel {
     public function updatePasswordHash($id, $hash)
     {
         $this->db->query("UPDATE Uzivatele SET heslo = :heslo WHERE id = :id");
+        $this->db->bind(':heslo', $hash);
+        $this->db->bind(':id', $id);
+        $this->db->execute();
+    }
+
+    //Vrátí hash hesla uživatele (jen pro ověření současného hesla při jeho změně).
+    public function getHash($id)
+    {
+        $this->db->query("SELECT heslo FROM Uzivatele WHERE id = :id");
+        $this->db->bind(':id', $id);
+        return $this->db->result()['heslo'] ?? null;
+    }
+
+    //Nastaví nové heslo a zruší příznak prvního přihlášení.
+    public function zmenHeslo($id, $hash)
+    {
+        $this->db->query("UPDATE Uzivatele SET heslo = :heslo, prvni_prihlaseni = 0 WHERE id = :id");
         $this->db->bind(':heslo', $hash);
         $this->db->bind(':id', $id);
         $this->db->execute();

@@ -72,7 +72,7 @@ class UzivateleController extends Controller {
     }
 
     private function generovatHeslo() {
-        $heslo = "heslo123";
+        $heslo = "heslo";
 
         return password_hash($heslo, PASSWORD_DEFAULT);
     }
