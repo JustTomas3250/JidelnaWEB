@@ -45,3 +45,16 @@
 
 > je potřeba minimálně 20 bodů z 60 \
 > **Dohromady: 25 - 38**
+
+1.1. Dokumentace
+Požadujeme stručnou (cca 3-4 strany), hezky formátovanou dokumentaci, která musí obsahovat:
+
+Vaše jméno, email, datum vytvoření, název předmětu a název aplikace/tématu.
+URL vytvořených stránek (pokud jsou zveřejněny na serveru students.kiv.zcu.cz či jinde).
+Popis k čemu aplikace slouží, tj. zadání práce.
+U alternativního zadání uveďte celé, cvičícím schválené zadání práce.
+Popis použitých technologií - uveďte hlavně, ve které části jste kterou technologii použili.
+Popis adresářové struktury aplikace - co je ve kterých adresářích a souborech.
+Popis architektury aplikace - co mají na starosti které třídy (popř. lze využít i UML diagramy).
+Seznam defaultních uživatelů včetně loginů a hesel.
+Dokumentaci netiskněte, ale odevzdejte ji ve formátu PDF spolu s aplikací.

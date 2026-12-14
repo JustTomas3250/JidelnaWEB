@@ -98,7 +98,7 @@ $navigace = [
         Dobrou chuť!
     </footer>
 
-    <!-- sdílené potvrzení pro formuláře s data-potvrdit (texty doplní /js/dialogy.js) -->
+    <!-- sdílené potvrzení pro formuláře s data-potvrdit -->
     <dialog id="dialog-potvrdit" class="dialog">
         <div class="flex flex-col items-center p-7 text-center">
             <span class="grid size-16 place-items-center rounded-full bg-rose text-3xl" aria-hidden="true">⚠️</span>
