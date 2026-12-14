@@ -59,6 +59,19 @@ class Uzivatele {
         $this->db->bind(":id", $id);
         $this->db->execute();
     }
+
+    public function pridat($jmeno, $heslo, $email, $porce, $prava) {
+        $this->db->query(
+            "INSERT INTO Uzivatele (jmeno, heslo, email, velikost_porce, opravneni)
+            VALUES (:jmeno, :heslo, :email, :porce, :prava)"
+        );
+        $this->db->bind(":jmeno", $jmeno);
+        $this->db->bind(":heslo", $heslo);
+        $this->db->bind(":email", $email);
+        $this->db->bind(":porce", $porce);
+        $this->db->bind(":prava", $prava);
+        $this->db->execute();
+    }
 }
 
 ?>

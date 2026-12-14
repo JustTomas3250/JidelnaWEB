@@ -14,8 +14,10 @@ $routes = [
     'Zrusit' =>             ['controller' => 'ObjednavkyController',    'method' => 'zrusit',       'params' => 0, 'auth' => [1]],
     'Smazat' =>             ['controller' => 'ObjednavkyController',    'method' => 'smazat',       'params' => 0, 'auth' => [2, 3]],
     'Pridat' =>             ['controller' => 'ObjednavkyController',    'method' => 'pridat',       'params' => 0, 'auth' => [2, 3]],
+    'Ucet' =>               ['controller' => 'AuthController',          'method' => 'ucet',         'params' => 0, 'auth' => [1, 2, 3, 4]],
     'Uzivatele' =>          ['controller' => 'UzivateleController',     'method' => 'index',        'params' => 1, 'auth' => [3, 4]],
     'UpravitUzivatele' =>   ['controller' => 'UzivateleController',     'method' => 'upravit',      'params' => 0, 'auth' => [3, 4]],
+    'PridatUzivatele' =>    ['controller' => 'UzivateleController',     'method' => 'pridat',       'params' => 0, 'auth' => [3, 4]],
     'Prihlaseni' =>         ['controller' => 'AuthController',          'method' => 'login',        'params' => 0, 'auth' => [0, 1, 2, 3, 4]],
     'Odhlaseni' =>          ['controller' => 'AuthController',          'method' => 'logout',       'params' => 0, 'auth' => [0, 1, 2, 3, 4]],
     'Error' =>              ['controller' => 'ErrorController',         'method' => 'index',        'params' => 0, 'auth' => [0, 1, 2, 3, 4]]

@@ -75,13 +75,22 @@ $upravy = $typ != 3 || $prava == 4;
     </tbody>
 </table>
 
+<?php if ($upravy) : ?>
+    <button type="button" data-pridat
+            class="group flex w-full max-w-5xl m-auto mt-3 cursor-pointer items-center justify-center gap-3 rounded-3xl border-2 border-dashed border-tangerine bg-peach/30 p-5
+                    font-display text-lg font-semibold text-tangerine-dark transition hover:border-solid hover:border-tangerine-dark hover:bg-peach/60 active:translate-y-0.5">
+        <span class="grid size-9 place-items-center rounded-full bg-tangerine-dark text-2xl leading-none text-white shadow-[0_3px_0_0_#b85d22]">+</span>
+        Přidat nového uživatele
+    </button>
+<?php endif ?>
+
 <dialog id="dialog-user"
         class="m-auto w-[min(40rem,calc(100%-2rem))] overflow-hidden rounded-blob border-2 border-cream-dark bg-cream p-0 text-ink shadow-2xl backdrop:bg-ink/40 backdrop:backdrop-blur-sm">
     <form method="post" id="dialogForm" class="flex flex-col items-center p-7 text-center">
         <input type="hidden" name="csrf_token" value="<?= $csrf ?>">
         <input type="hidden" name="uzivatel_id" id="uzivatel_id">
 
-        <h3 id="smazat-nadpis" class="mt-4 text-2xl">Úprava uživatele</h3>
+        <h3 id="dialogNadpis" class="mt-4 text-2xl"></h3>
 
         <label class="flex w-full gap-2 items-center mt-2">
             <span class="w-40 shrink-0 whitespace-nowrap text-left font-semibold">Jméno a příjmení*:</span>
@@ -136,6 +145,7 @@ $upravy = $typ != 3 || $prava == 4;
         document.getElementById('input_prava').value = typ
 
         document.getElementById('dialogForm').action = '/UpravitUzivatele';
+        document.getElementById('dialogNadpis').textContent = 'Úprava uživatele'
         document.getElementById('uzivatel_id').value = id;
 
         document.getElementById('dialog-user').showModal();
@@ -180,5 +190,23 @@ $upravy = $typ != 3 || $prava == 4;
 
         form.submit();
     })
+
+    //pridani uzivatele
+
+    document.querySelectorAll('[data-pridat]').forEach(u => u.addEventListener('click', () => {
+        let typ = <?= $typ ?>
+
+        document.getElementById('input_jmeno').value = null;
+        document.getElementById('input_jmeno').placeholder = 'Jan Novák';
+        document.getElementById('input_email').value = null;
+        document.getElementById('input_email').placeholder = 'novak@students.skola.cz';
+
+        document.getElementById('input_prava').value = typ
+
+        document.getElementById('dialogForm').action = '/PridatUzivatele';
+        document.getElementById('dialogNadpis').textContent = 'Přidat uživatele'
+
+        document.getElementById('dialog-user').showModal();
+    }));
 })();
 </script>

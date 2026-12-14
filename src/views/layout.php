@@ -15,7 +15,8 @@ $menu = [
     ''                      => ['label' => 'Nástěnka',     'ikona' => '🏠', 'aktivni' => [''],          'auth' => [1, 2, 3]],
     'Objednavky'            => ['label' => 'Objednávky',   'ikona' => '🕰️', 'aktivni' => ['Objednavky'],'auth' => [1, 2, 3]],
     'Jidla'                 => ['label' => 'Všechna jídla','ikona' => '🍲', 'aktivni' => ['Jidla'],     'auth' => [1, 2, 3]],
-    'Uzivatele/stravnici'   => ['label' => 'Uživatelé',    'ikona' => '👤', 'aktivni' => ['Uzivatele'], 'auth' => [3, 4]]
+    'Uzivatele/stravnici'   => ['label' => 'Uživatelé',    'ikona' => '👤', 'aktivni' => ['Uzivatele'], 'auth' => [3, 4]],
+    'Ucet'                  => ['label' => 'Účet',         'ikona' => '🔒', 'aktivni' => ['Ucet'],      'auth' => [1, 2, 3, 4]]
 ];
 ?>
 <!DOCTYPE html>

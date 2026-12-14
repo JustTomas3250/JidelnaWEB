@@ -13,7 +13,7 @@ class ObjednavkyController extends Controller {
 
         // kuchařka potřebuje seznam všech jídel pro okno „Přidat jídlo“
         $jidla = [];
-        if (Auth::getAuthNum() == 2) {
+        if (in_array(Auth::getAuthNum(), [2, 3])) {
             $den = $_GET['den'] ?? '';
             $d = \DateTime::createFromFormat('!Y-m-d', $den);
             if (!$d || $d->format('Y-m-d') !== $den) {

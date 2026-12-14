@@ -35,6 +35,28 @@ class UzivateleController extends Controller {
         $this->redirect("Uzivatele/" . $this->getStrFromNum($prava));
     }
 
+    public function pridat() {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !Auth::verifyCsrf($_POST['csrf_token'] ?? null)) {
+            $this->redirect('/Uzivatele');
+        }
+
+        $jmeno = $_POST['jmeno'];
+        $email = $_POST['email'];
+        $porce = $_POST['porce'];
+        $prava = $_POST['prava'];
+
+        if ($prava == 3 && Auth::getAuthNum() != 4)
+            $this->redirect("Uzivatele/" . $this->getStrFromNum($prava));
+
+        $uzivateleModel = $this->loadModel('Uzivatele');
+
+        $heslo = $this->generovatHeslo();
+
+        $uzivateleModel->pridat($jmeno, $heslo, $email, $porce, $prava);
+
+        $this->redirect("Uzivatele/" . $this->getStrFromNum($prava));
+    }
+
     private function getNumFromStr($type) {
         if ($type == 'stravnici') return 1;
         if ($type == 'kuchari') return 2;
@@ -47,6 +69,12 @@ class UzivateleController extends Controller {
         if ($type == 2) return 'kuchari';
         if ($type == 3) return 'admini';
         return '';
+    }
+
+    private function generovatHeslo() {
+        $heslo = "heslo123";
+
+        return password_hash($heslo, PASSWORD_DEFAULT);
     }
 }
 

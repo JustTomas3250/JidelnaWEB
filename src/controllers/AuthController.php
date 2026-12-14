@@ -50,6 +50,10 @@ class AuthController extends Controller {
 
         $this->redirect('/');
     }
+
+    public function ucet() {
+        $this->renderView('Auth/Ucet');
+    }
 }
 
 ?>
