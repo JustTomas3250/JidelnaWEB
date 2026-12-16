@@ -278,15 +278,11 @@ INPUT /usr/share/texmf/fonts/tfm/public/lm/lmmi10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/lmsy10.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/cs-lmr12.tfm
 INPUT /usr/share/texmf/fonts/tfm/public/lm/cs-lmbx12.tfm
-INPUT ./doc.toc
-INPUT ./doc.toc
-INPUT doc.toc
-INPUT /usr/share/texmf/fonts/tfm/public/lm/cs-lmbx10.tfm
-OUTPUT doc.toc
 INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
 INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
 INPUT /usr/share/texmf/tex/latex/lm/ts1lmr.fd
 INPUT /usr/share/texmf/fonts/tfm/public/lm/ts1-lmr10.tfm
+INPUT /usr/share/texmf/fonts/tfm/public/lm/cs-lmbx10.tfm
 INPUT /var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-cs.enc
 INPUT /usr/share/texmf/fonts/enc/dvips/lm/lm-cstt.enc

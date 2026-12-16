@@ -1,7 +1,7 @@
 # Fdb version 4
-["pdflatex"] 1797290280.3608 "/home/tomas/skola/WEB/JidelnaWEB/doc/doc.tex" "doc.pdf" "doc" 1797290281.41777 0
+["pdflatex"] 1797456387.59038 "/home/tomas/skola/WEB/JidelnaWEB/doc/doc.tex" "doc.pdf" "doc" 1797456388.94443 0
   "/etc/texmf/web2c/texmf.cnf" 1790155567.76894 475 c0e671620eb5563b2130f56340a5fde8 ""
-  "/home/tomas/skola/WEB/JidelnaWEB/doc/doc.tex" 1797290280.08968 12427 8400426f1e007a91041e0301e11f44b6 ""
+  "/home/tomas/skola/WEB/JidelnaWEB/doc/doc.tex" 1797456387.29647 12367 e80189620aa4bdf3080991bf08a857dc ""
   "/usr/share/texlive/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cm/cmr10.tfm" 1136768653 1296 45809c5a464d5f32c8f98ba97c1bb47f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/cs/csr10.tfm" 1136768653 2376 bd510ae68174fd90e2d8cf97109f05fe ""
@@ -169,14 +169,12 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1792411666.08116 5472669 54eaf61a88b6b7896ebd0dac973cb29c ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1792411783 8214320 47ed27db84f5dbea7adaa439578bdc42 ""
-  "doc.aux" 1797290281.30569 2095 242e7b212520e826469849cf0479d71e "pdflatex"
-  "doc.out" 1797290281.30669 1487 e98a327d408c475093f38c7cafd18a82 "pdflatex"
-  "doc.tex" 1797290280.08968 12427 8400426f1e007a91041e0301e11f44b6 ""
-  "doc.toc" 1797290281.30815 893 841c1931baf6b8ae90cee5b1c287805a "pdflatex"
+  "doc.aux" 1797456388.79161 2095 f593e0272891c8da0353c3fc0abf3cb3 "pdflatex"
+  "doc.out" 1797456388.79261 1487 e98a327d408c475093f38c7cafd18a82 "pdflatex"
+  "doc.tex" 1797456387.29647 12367 e80189620aa4bdf3080991bf08a857dc ""
   (generated)
   "doc.aux"
   "doc.log"
   "doc.out"
   "doc.pdf"
-  "doc.toc"
   (rewritten before read)

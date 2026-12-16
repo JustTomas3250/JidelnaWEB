@@ -1,5 +1,4 @@
 (() => {
-    // bez diakritiky a velkých písmen: „Čočka“ → „cocka“
     const normalizuj = s => s.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
 
     function initHledaniJidel(koren) {

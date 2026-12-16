@@ -31,8 +31,6 @@
     Zdrojové kódy: \url{https://github.com/JustTomas3250/JidelnaWEB}
 \end{center}
 
-\tableofcontents
-
 \section{Zadání práce}
 
 Aplikace slouží k objednávání obědů z imaginární školní jídelny. Jedním z nabízených zadání bylo postavit webovou aplikaci kolem zjednodušeného modelu databáze z předmětu KIV/DB1 (Databázové systémy~1), kde jsem navrhoval databázi školní jídelny.
@@ -181,12 +179,8 @@ Modely obsahují všechny SQL dotazy a nic nevykreslují.
 \section{Spuštění}
 \label{sec:spusteni}
 
-\begin{enumerate}
-    \item Do souboru \soubor{db/password.txt} uložit heslo k databázi.
-    \item Spustit \texttt{docker compose up --build}.
-    \item V phpMyAdminu (\url{http://localhost:9009}) spustit skripty ze složky \soubor{sql/}.
-    \item Aplikace běží na \url{http://localhost:9000}.
-\end{enumerate}
+Aplikace se spouští přes Docker Compose. Celý postup včetně vytvoření databáze a nahrání ukázkových dat je v souboru \soubor{README.md} v kořeni projektu.
+
 
 \section{Seznam defaultních uživatelů}
 
@@ -202,6 +196,8 @@ Modely obsahují všechny SQL dotazy a nic nevykreslují.
     \bottomrule
 \end{tabular}
 \end{center}
+
+Dalších 38 ukázkových uživatelů (strávníci, 2 kuchaři a 1 admin) má heslo \texttt{heslo123}.
 
 Jde o školní jídelnu, takže se noví uživatelé nemohou registrovat sami. Zakládá je admin (nebo super admin) a dostanou výchozí heslo \texttt{heslo}, které si musí při prvním přihlášení změnit. Stejně to funguje po resetu hesla. Ve skutečném provozu by admin vygeneroval náhodné heslo a předal ho strávníkovi osobně.
 

@@ -30,10 +30,10 @@ class JidloController extends Controller {
 
     public function pridat()
     {
-        [$nazev, $typ, $popis, $alergeny] = $this->nactiFormular('/Jidla');
+        [$nazev, $typ, $cena, $popis, $alergeny] = $this->nactiFormular('/Jidla');
         $img = $this->ulozFotku($nazev, '/Jidla');
 
-        $this->loadModel('Jidlo')->insert($nazev, $typ, $popis, $alergeny, $img);
+        $this->loadModel('Jidlo')->insert($nazev, $typ, $cena, $popis, $alergeny, $img);
 
         $this->uspech('/Jidla', "Jídlo „{$nazev}“ bylo přidáno.");
     }
@@ -45,10 +45,10 @@ class JidloController extends Controller {
         $jidlo = $this->najdiJidlo($model);
         $zpet = "/Jidlo/{$jidlo['id']}";
 
-        [$nazev, $typ, $popis, $alergeny] = $this->nactiFormular($zpet);
+        [$nazev, $typ, $cena, $popis, $alergeny] = $this->nactiFormular($zpet);
         $img = $this->ulozFotku($nazev, $zpet);
 
-        $model->update($jidlo['id'], $nazev, $typ, $popis, $alergeny);
+        $model->update($jidlo['id'], $nazev, $typ, $cena, $popis, $alergeny);
 
         if ($img) {
             $this->smazSouborFotky($jidlo['img']);
@@ -98,11 +98,12 @@ class JidloController extends Controller {
         return $jidlo;
     }
 
-    // zkontroluje pole formuláře jídla; vrátí [nazev, typ, popis, alergeny], při chybě přesměruje na $zpet
+    // zkontroluje pole formuláře jídla; vrátí [nazev, typ, cena, popis, alergeny], při chybě přesměruje na $zpet
     private function nactiFormular($zpet)
     {
         $nazev    = trim($_POST['nazev'] ?? '');
         $typ      = $_POST['typ'] ?? '';
+        $cena     = filter_var($_POST['cena'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 999]]);
         $popis    = trim($_POST['popis'] ?? '');
         $alergeny = JidloHelper::alergeny($_POST['alergeny'] ?? '');
 
@@ -111,6 +112,9 @@ class JidloController extends Controller {
         }
         if ($typ === '' || !isset(JidloHelper::TYPY[$typ])) {
             $this->chyba($zpet, 'Vyberte typ jídla.');
+        }
+        if ($cena === false) {
+            $this->chyba($zpet, 'Cena musí být celé číslo od 1 do 999 Kč.');
         }
         if (mb_strlen($popis) > 255) {
             $this->chyba($zpet, 'Popis může mít nejvýš 255 znaků.');
@@ -123,7 +127,7 @@ class JidloController extends Controller {
         $alergeny = array_unique(array_map('intval', $alergeny));
         sort($alergeny);
 
-        return [$nazev, $typ, $popis ?: null, $alergeny ? implode(', ', $alergeny) : null];
+        return [$nazev, $typ, $cena, $popis ?: null, $alergeny ? implode(', ', $alergeny) : null];
     }
 
     // uloží nahranou fotku pod unikátním názvem; vrátí název souboru, nebo null, když se žádná nenahrávala

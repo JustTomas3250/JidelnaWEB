@@ -36,6 +36,12 @@ $nove = empty($jidlo);
         </label>
 
         <label class="field">
+            <span>Cena (Kč) *</span>
+            <input type="number" name="cena" required min="1" max="999" step="1" class="input" placeholder="45"
+                   value="<?= e($jidlo['cena'] ?? '') ?>">
+        </label>
+
+        <label class="field">
             <span>Popis</span>
             <textarea name="popis" maxlength="255" rows="2" class="input"><?= e($jidlo['popis'] ?? '') ?></textarea>
         </label>

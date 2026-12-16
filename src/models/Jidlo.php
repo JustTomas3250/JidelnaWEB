@@ -39,29 +39,31 @@ class Jidlo {
         return $this->db->results();
     }
 
-    public function insert($nazev, $typ, $popis, $alergeny, $img)
+    public function insert($nazev, $typ, $cena, $popis, $alergeny, $img)
     {
         $this->db->query(
-            "INSERT INTO Jidla (nazev, typ, popis, alergeny, img)
-            VALUES (:nazev, :typ, :popis, :alergeny, :img)"
+            "INSERT INTO Jidla (nazev, typ, cena, popis, alergeny, img)
+            VALUES (:nazev, :typ, :cena, :popis, :alergeny, :img)"
         );
         $this->db->bind(':nazev', $nazev);
         $this->db->bind(':typ', $typ);
+        $this->db->bind(':cena', $cena);
         $this->db->bind(':popis', $popis);
         $this->db->bind(':alergeny', $alergeny);
         $this->db->bind(':img', $img);
         $this->db->execute();
     }
 
-    public function update($id, $nazev, $typ, $popis, $alergeny)
+    public function update($id, $nazev, $typ, $cena, $popis, $alergeny)
     {
         $this->db->query(
             "UPDATE Jidla
-            SET nazev = :nazev, typ = :typ, popis = :popis, alergeny = :alergeny
+            SET nazev = :nazev, typ = :typ, cena = :cena, popis = :popis, alergeny = :alergeny
             WHERE id = :id"
         );
         $this->db->bind(':nazev', $nazev);
         $this->db->bind(':typ', $typ);
+        $this->db->bind(':cena', $cena);
         $this->db->bind(':popis', $popis);
         $this->db->bind(':alergeny', $alergeny);
         $this->db->bind(':id', $id);

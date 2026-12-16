@@ -16,16 +16,18 @@ CREATE TABLE IF NOT EXISTS `Objednavky` (
     FOREIGN KEY (`datum`, `jidlo_id`) REFERENCES `Menu` (`datum`, `jidlo_id`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
--- základní data: objednávky strávníka Jana Nováka (id 1)
-SET @po = CURDATE() - INTERVAL WEEKDAY(CURDATE()) DAY;  -- pondělí tohoto týdne
-
-INSERT IGNORE INTO `Objednavky` (`uzivatel_id`, `datum`, `jidlo_id`) VALUES
-  (1, @po,                    2),
-  (1, @po + INTERVAL 1 DAY,  17),
-  (1, @po + INTERVAL 2 DAY,  13),
-  (1, @po + INTERVAL 3 DAY,  14),
-  (1, @po + INTERVAL 7 DAY,   8),
-  (1, @po + INTERVAL 8 DAY,  24);
+-- demonstrační data: strávníci si objednávají ze zhruba 70 % dnů v menu, nejvýš 2 týdny dopředu;
+-- které jídlo a který den je dané výpočtem z id uživatele a data, takže skript dává vždy stejný výsledek
+INSERT IGNORE INTO `Objednavky` (`uzivatel_id`, `datum`, `jidlo_id`)
+SELECT u.id, m.datum, m.jidlo_id
+FROM `Uzivatele` u
+JOIN (
+  SELECT datum, jidlo_id, ROW_NUMBER() OVER (PARTITION BY datum ORDER BY jidlo_id) - 1 AS poradi
+  FROM `Menu`
+) m ON m.poradi = (u.id + DAYOFYEAR(m.datum)) % 3
+WHERE u.opravneni = 1
+  AND m.datum <= CURDATE() + INTERVAL 14 DAY
+  AND (u.id * 7 + DAYOFYEAR(m.datum) * 3) % 10 < 7;
 
 -- obědy z minulých dnů jsou vyzvednuté
 UPDATE `Objednavky` SET `vyzvednuto` = TRUE WHERE `datum` < CURDATE();
