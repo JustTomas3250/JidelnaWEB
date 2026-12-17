@@ -85,11 +85,14 @@ $navigace = [
     <?php endif; ?>
 
     <main class="mx-auto w-full max-w-6xl flex-1 px-4 pt-10 pb-12">
-        <?php if ($zprava) : ?>
-            <p class="alert <?= $zprava['chyba'] ? 'alert-chyba' : 'alert-ok' ?>" role="<?= $zprava['chyba'] ? 'alert' : 'status' ?>">
-                <?= $zprava['chyba'] ? '😕' : '✅' ?> <?= e($zprava['text']) ?>
-            </p>
-        <?php endif; ?>
+        <!-- id="zprava": sem objednavky.js vkládá hlášku po AJAXové akci -->
+        <div id="zprava">
+            <?php if ($zprava) : ?>
+                <p class="alert <?= $zprava['chyba'] ? 'alert-chyba' : 'alert-ok' ?>" role="<?= $zprava['chyba'] ? 'alert' : 'status' ?>">
+                    <?= $zprava['chyba'] ? '😕' : '✅' ?> <?= e($zprava['text']) ?>
+                </p>
+            <?php endif; ?>
+        </div>
 
         <?php require_once $viewPath . '.php'; ?>
     </main>

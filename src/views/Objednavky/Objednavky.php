@@ -43,7 +43,7 @@ $nazevDne = fn ($d) => $dnyCz[$d->format('N') - 1] . ' ' . $d->format('j. n. Y')
 
 <article class="grid gap-8 md:grid-cols-2 md:items-start">
     <!-- kalendář -->
-    <div class="card bg-white">
+    <div id="kalendar" class="card bg-white">
         <div class="mb-4 flex items-center justify-between">
             <a href="?mesic=<?= $prvniDen->modify('-1 month')->format('Y-m') ?>&den=<?= $vybrany ?>" class="btn btn-soft size-10 p-0" aria-label="Předchozí měsíc">←</a>
             <h2 class="text-2xl"><?= $mesiceCz[$prvniDen->format('n') - 1] ?> <?= $prvniDen->format('Y') ?></h2>
@@ -94,7 +94,7 @@ $nazevDne = fn ($d) => $dnyCz[$d->format('N') - 1] . ' ' . $d->format('j. n. Y')
     </div>
 
     <!-- menu na vybraný den -->
-    <div class="card">
+    <div id="menu-dne" class="card">
         <h2 class="text-2xl"><?= ucfirst($nazevDne($vybranyDen)) ?></h2>
 
         <!-- uzávěrka: strávník ji vidí jen u dnů, kdy se vaří -->
@@ -143,13 +143,13 @@ $nazevDne = fn ($d) => $dnyCz[$d->format('N') - 1] . ' ' . $d->format('j. n. Y')
                         <a href="/Jidlo/<?= (int) $m['jidlo_id'] ?>" class="btn btn-soft py-2 text-sm">Detail</a>
 
                         <?php if ($lzeMenit && $jeStravnik && $jeObjednane) : ?>
-                            <form method="post" action="/Zrusit">
+                            <form method="post" action="/Zrusit" data-ajax>
                                 <?= csrf() ?>
                                 <input type="hidden" name="datum" value="<?= $vybrany ?>">
                                 <button type="submit" class="btn btn-danger-soft py-2 text-sm">✕ Zrušit objednávku</button>
                             </form>
                         <?php elseif ($lzeMenit && $jeStravnik) : ?>
-                            <form method="post" action="/Objednat">
+                            <form method="post" action="/Objednat" data-ajax>
                                 <?= csrf() ?>
                                 <input type="hidden" name="datum" value="<?= $vybrany ?>">
                                 <input type="hidden" name="jidlo_id" value="<?= (int) $m['jidlo_id'] ?>">
@@ -180,6 +180,10 @@ $nazevDne = fn ($d) => $dnyCz[$d->format('N') - 1] . ' ' . $d->format('j. n. Y')
         </div>
     </div>
 </article>
+
+<?php if ($jeStravnik) : ?>
+    <script src="/js/objednavky.js" defer></script>
+<?php endif; ?>
 
 <?php if ($jeKuchar && $lzeMenit) : ?>
     <dialog id="dialog-pridat" class="dialog dialog-wide" aria-labelledby="pridat-nadpis">

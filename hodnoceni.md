@@ -16,13 +16,13 @@
 | požadavky | body | splněno
 | --- | --- | --- 
 | **předvedení do vánoc** (poslední cvičení) | 10 | <mark>ano</mark>
-| **SuperAdmin** ("neovlivnitelnost adminů") | 2 - 4 | ne
+| **SuperAdmin** ("neovlivnitelnost adminů") | 2 - 4 | <mark>ano</mark>
 | **Použití namespaces** | 1 | <mark>ano</mark>
 | **Unikátní názvy souborů po uploadu** | 2 | <mark>ano</mark>
 | ???  další vychytávky | 1 | ne
 | **Bootstrap nebo jeho ekvivalent** | 2 - 4 | <mark>ano</mark>
-| **JavaScript a jQuery, popř. AngularJS** | 1 - 2 | ne
-| **AJAX** | 1 - 2 | ne
+| **JavaScript a jQuery, popř. AngularJS** | 1 - 2 | <mark>ano</mark>
+| **AJAX** | 1 - 2 | <mark>ano</mark>
 | **Twig** | 2 - 4 | ne
 | **Vlastní REST API** | 2 - 4 | ne
 | **Vlastní SSE (+API)** | 1 - 2 | ne
