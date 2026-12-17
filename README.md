@@ -3,6 +3,10 @@
 Webová aplikace školní jídelny: objednávání obědů, správa jídel a menu, správa uživatelů.
 PHP 8.2 (vlastní MVC), MariaDB, Tailwind CSS, Docker.
 
+Projekt byl vytvořen pro předmět `KIV/WEB` jako semestrální práce
+
+celkový zaznamenaný čas strávený na projektu: `29.5 hodiny`
+
 ## Spuštění
 
 Potřeba je jen [Docker](https://docs.docker.com/get-docker/) s Docker Compose. PHP, databázi i Node.js
